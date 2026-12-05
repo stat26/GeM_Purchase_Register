@@ -1,0 +1,2289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeM Purchase Register | Requirements & Product Alternatives</title>
+<style>
+:root{color-scheme:light;--ink:#182b3e;--navy:#19354b;--navy2:#234b64;--muted:#5d7181;--teal:#007e77;--mist:#edf7f7;--line:#cedae2;--canvas:#e9eff3;--danger:#a83232;--doc-font-family:Arial,sans-serif;--doc-table-pt:8.7pt;--doc-header-pt:8.4pt;--doc-line-height:1.3;--doc-header-weight:800;--doc-qr-mm:25mm;--doc-border-width:1px;--doc-border-color:#666}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);font:14px/1.5 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:1px solid #bccbd5;background:white;color:var(--navy);border-radius:8px;padding:9px 12px;font-weight:680}
+button:hover{background:#edf7f8}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #72cbbd;outline-offset:2px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover{background:#006760}
+button.danger{color:var(--danger);border-color:#e0c2c2;background:#fff}
+.toolbar{background:#fff;box-shadow:0 2px 10px #112b4014;padding:14px max(18px,calc((100vw - 1300px)/2));position:sticky;top:0;z-index:10}
+.toolbar-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;color:var(--navy);line-height:1.25}.brand small{display:block;margin-top:3px;font-weight:500;font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.hidden-file{display:none}.file-button{cursor:pointer;border:1px solid #bccbd5;border-radius:8px;padding:9px 12px;background:#fff;color:var(--navy);font-weight:680}.file-button:hover{background:#edf7f8}
+main{max-width:1336px;margin:auto;padding:22px 18px 60px}
+.info{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#e5f5f2;border:1px solid #b4ddd6;border-radius:12px;padding:11px 15px;margin-bottom:16px;font-size:13px}
+.info strong{color:#006a63}.counter{font-weight:800;color:var(--navy);white-space:nowrap}
+.paper{background:#fff;border-radius:12px;padding:25px 25px 18px;box-shadow:0 7px 30px #17334819;overflow:hidden}
+.doc-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:16px}
+h1{font-size:23px;line-height:1.2;letter-spacing:.1px;margin:0 0 5px;color:var(--navy)}
+.doc-subtitle{font-size:12px;color:var(--muted)}.doc-meta{text-align:right;font-size:11px;color:var(--muted);max-width:220px}
+.table-scroll{overflow-x:auto;overflow-y:visible}
+table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:900px;font:12px/var(--doc-line-height) var(--doc-font-family);}
+col.col-a{width:20%}col.col-b{width:26%}col.col-c{width:30%}col.col-d{width:13%}col.col-e{width:11%}
+th{text-align:center;background:#fff;color:#111;border:var(--doc-border-width) solid var(--doc-border-color);line-height:1.28;font-size:11px;letter-spacing:.1px;padding:10px 9px;font-weight:var(--doc-header-weight)}
+th small{display:block;text-align:center;font-size:10px;font-weight:700;color:#252525;margin-top:3px}
+td{border:var(--doc-border-width) solid var(--doc-border-color);background:white;vertical-align:top;padding:8px 8px;overflow-wrap:anywhere}
+tbody.item-group tr:nth-child(2) td:not(.required-cell){background:#fff}
+/* All table gridlines, including between item groups, use the same thickness. */
+td.required-cell{background:#fff;vertical-align:top;padding:10px 9px}
+.item-number{font-size:10px;color:var(--teal);letter-spacing:.6px;font-weight:800;margin-bottom:7px}
+.edit{display:block;width:100%;background:transparent;border:1px solid transparent;border-radius:5px;padding:7px 5px;color:var(--ink);resize:vertical;min-height:40px;line-height:var(--doc-line-height);overflow-wrap:anywhere;font-family:var(--doc-font-family)}
+textarea.required-name{font-weight:750;min-height:36px}
+textarea.product-name{min-height:36px}
+textarea.link-input{min-height:36px;font:inherit;overflow-wrap:anywhere;word-break:break-word}
+input.qty{min-width:0;text-align:left;min-height:32px}
+.pack-entry{margin:8px 0 0}.qty-entry{margin-top:8px}.legacy-note{font-size:inherit;color:#a83232;white-space:pre-wrap;margin-top:5px}.legacy-note:empty{display:none!important}
+.field-label{display:block;color:#395769;font-size:10px;font-weight:750;margin:0 0 2px}
+.pack-entry .edit,.qty-entry .edit{border-color:#cedae2;background:#fff;min-height:30px;padding:4px 5px}
+.pack-result{font-size:inherit;line-height:var(--doc-line-height);margin-top:4px;font-weight:750;white-space:pre-wrap;overflow-wrap:anywhere;color:#006a63}
+.pack-result[data-warning="true"]{color:#a83232;font-weight:650;font-size:11px}
+.order-cell{text-align:center;vertical-align:middle}
+.order-cell .pack-result{font-size:16px;margin:0}
+.order-cell .pack-result[data-warning="true"]{font-size:11px}
+.rounding-note{font-size:10px;font-weight:400;color:#795028;margin-top:2px}
+.rounding-note:empty{display:none!important}
+.order-editor{display:flex;flex-direction:column;align-items:center;gap:4px}
+.order-editor .order-input{width:100%;max-width:110px;min-height:34px;padding:4px 5px;text-align:center;border:1px solid #cedae2;background:#fff;font-size:16px;font-weight:750;resize:none}
+.order-input::placeholder{color:#006a63;font-weight:750;opacity:1}
+.order-input[aria-invalid="true"]{border-color:#a83232;background:#fff0ef}
+.order-mode{font-size:10px;color:#5d7181;line-height:1.25}
+.order-editor .order-reset{font-size:10px;padding:3px 6px}
+.order-reset[hidden]{display:none!important}
+@media screen{.editable-group .order-cell .pack-result:not([data-warning="true"]){display:none!important}}
+
+.pack-result:empty,.pack-printed:empty{display:none!important}
+@media print{
+ #itemsTable .pack-printed,#itemsTable .total-printed{margin-top:.8mm;font-weight:700}
+ #itemsTable .legacy-note{color:#000;font-size:var(--doc-table-pt)}
+ #itemsTable .pack-result{color:#000!important;font-size:var(--doc-table-pt);margin-top:.8mm;font-family:var(--doc-font-family);font-weight:700}
+ #itemsTable .order-cell{vertical-align:middle!important}
+ #itemsTable .order-cell .pack-result:not([data-warning="true"]){font-size:calc(var(--doc-table-pt) + 2pt);margin:0}
+ #itemsTable .pack-result[data-warning="true"]{font-weight:500}
+ #itemsTable .rounding-note{font-size:calc(var(--doc-table-pt) - .5pt);color:#000!important}
+}
+.edit:focus{background:#eaf7f5;border-color:#77bcb3;outline:none;box-shadow:0 0 0 2px #8bd7c74a}
+.edit::placeholder{color:#768c9c;opacity:1;font-weight:400}
+.option-number{color:#397185;font-weight:800;font-size:10px;letter-spacing:.3px;margin-bottom:3px}
+.link-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:5px;font-size:11px;line-height:1.2;min-height:17px}
+.live-link{color:#006e84;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.link-note{color:#a23b32;font-weight:650;overflow-wrap:anywhere;cursor:text}
+.qr-cell{text-align:center;vertical-align:middle;padding:6px 3px}
+.qr-box{width:min(104px,100%);aspect-ratio:1;display:grid;place-items:center;margin:0 auto}
+.qr-box svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;max-width:100%}
+.qr-msg{color:#81939c;font-size:10px;max-width:95px;line-height:1.4}
+.qr-msg.invalid{color:#a23b32;font-weight:700}
+.invalid-link{background:#fff0ef;border-color:#c85a50}
+.group-tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+button.mini{padding:4px 6px;font-size:10px;font-weight:650;border-radius:5px}
+.doc-footnote{border-top:1px solid #d6e3e8;margin-top:12px;padding-top:9px;font-size:11px;color:#5e7381;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.bottom-controls{display:flex;align-items:center;gap:9px;margin:20px 0 0}
+#status{font-size:12px;color:#486978;max-width:380px}
+.print-only{display:none}
+
+/* Word-style document formatting panel (not printed) */
+.settings-trigger{display:grid;place-items:center;width:39px;height:39px;padding:7px;flex:none}
+.settings-trigger svg{height:20px;width:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.settings-trigger[aria-expanded="true"]{background:#e6f1f0;border-color:#7da9a4}
+.format-panel[hidden]{display:none!important}
+.format-panel{position:absolute;top:calc(100% - 1px);right:max(15px,calc((100vw - 1300px)/2));z-index:30;width:min(490px,calc(100vw - 24px));max-height:calc(100dvh - 88px);overflow:auto;background:#fff;border:1px solid #c8d4dc;border-radius:0 0 13px 13px;box-shadow:0 15px 36px #10263735;padding:17px 18px 15px;color:#152e3e}
+.format-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:3px}
+.format-head strong{font-size:16px}.format-note{font-size:12px;color:#5b6b77;margin:3px 0 13px}
+.format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 13px}
+.format-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:740}
+.format-field select,.format-field input[type="number"],.format-field input[type="text"]{width:100%;max-width:100%;border:1px solid #b4c5d1;border-radius:7px;padding:7px 8px;background:white;color:#233848;font-size:13px;font-weight:450;min-height:36px}
+.format-wide{grid-column:1/-1}
+.format-inline{display:flex;gap:7px;align-items:center}.format-inline input{flex:1;min-width:0}.format-inline button{white-space:nowrap;font-size:11px;padding:8px}
+.format-check{font-size:12px;font-weight:600;display:flex;align-items:center;gap:9px}.format-check input{accent-color:#007e77;width:16px;height:16px}
+.font-message{font-size:11px;color:#5a6c78;min-height:16px;margin-top:2px;font-weight:500}
+.format-actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid #e2e8ec}
+.format-actions button{font-size:12px}
+@media(max-width:740px){.format-panel{right:12px;top:100%;max-height:calc(100dvh - 150px)}.format-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:740px){main{padding:13px 9px 32px}.paper{padding:16px 10px}.toolbar{padding:10px}.toolbar-head{align-items:stretch}.doc-head{align-items:flex-start}.doc-meta{display:none}h1{font-size:19px}}
+@page{size:A4 landscape;margin:9mm 9mm 9mm 9mm}
+@media print{
+ html,body{background:white!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .screen-only,.toolbar,.group-tools,.link-tools,.bottom-controls,.info{display:none!important}
+ .print-only{display:block!important}
+ main{padding:0!important;margin:0!important;max-width:none!important}
+ .paper{margin:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible!important}
+ .table-scroll{overflow:visible!important}
+ .doc-head{display:none!important} /* Shown on screen, hidden in PDF/print. */
+ h1{font-size:15pt!important;margin:0 0 2mm!important}
+ .doc-subtitle{font-size:8.4pt}.doc-meta{font-size:8pt;display:block!important}
+ table{min-width:0!important;width:100%!important;font-size:var(--doc-table-pt)!important;line-height:var(--doc-line-height)!important;font-family:var(--doc-font-family)!important;table-layout:fixed;border-collapse:collapse}
+ thead{display:table-header-group}thead tr{break-inside:avoid}
+ th{font-size:var(--doc-header-pt)!important;text-align:center!important;padding:1.8mm 1.4mm;background:#fff!important;color:#111!important;border:var(--doc-border-width) solid var(--doc-border-color)!important;font-weight:var(--doc-header-weight)!important}
+ th small{font-size:7pt;color:#111!important;font-weight:700;text-align:center!important}
+ tbody.item-group{break-inside:avoid!important;page-break-inside:avoid!important}
+ tbody.item-group tr,tbody.item-group td{break-inside:avoid;page-break-inside:avoid}
+ td{padding:1.3mm 1.4mm;border:var(--doc-border-width) solid var(--doc-border-color)!important;vertical-align:top;background:#fff!important}
+ td.required-cell{background:#fff!important}
+ .item-number{font-size:7.5pt;margin:0 0 1.8mm}
+ .option-number{font-size:7.3pt;margin:0 0 1mm}
+ .edit{display:none!important}
+ .printed-value{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:var(--doc-table-pt);line-height:var(--doc-line-height);font-family:var(--doc-font-family);color:#111}
+ .printed-value.required-value{font-weight:800;font-size:calc(var(--doc-table-pt) + .5pt)}
+ .printed-value.url-value{font-size:max(6.5pt,calc(var(--doc-table-pt) - 1pt));line-height:var(--doc-line-height);overflow-wrap:anywhere;word-break:break-all}
+ .printed-value.url-value a{color:#005a9b;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all}
+ .qr-cell{vertical-align:middle;padding:1.5mm 1mm}
+ .qr-box{width:min(var(--doc-qr-mm),100%);height:auto;aspect-ratio:1;margin:auto}
+ .qr-msg{font-size:7pt}
+ .doc-footnote{display:none!important}
+ .qr-msg:not(.invalid){display:none!important}
+}
+/* Print only populated alternatives; the editable table is unchanged. */
+#itemsTable tbody.print-copy{display:none!important}
+@media print{
+ #itemsTable tbody.editable-group{display:none!important}
+ #itemsTable tbody.print-copy{display:table-row-group!important}
+ #itemsTable .printed-value:empty{display:none!important}
+}
+</style>
+<style id="pageFormatRules">@page{size:A4 landscape;margin:9mm}</style>
+<!-- Printing is intentionally ink-saving. It must not inherit any device dark theme. -->
+<style id="plainWhiteA4Print">
+@media print {
+  :root, html, body {
+    color-scheme: only light !important;
+    forced-color-adjust: none !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body, main, section.paper, .table-scroll,
+  table#itemsTable, #itemsTable colgroup, #itemsTable thead,
+  #itemsTable tbody, #itemsTable tr, #itemsTable th,
+  #itemsTable td, #itemsTable .printed-value,
+  #itemsTable .qr-cell, #itemsTable .qr-box {
+    background-color: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  /* Pure black text on plain white paper. No filled heading bars or tinted cells. */
+  #itemsTable, #itemsTable th, #itemsTable th small,
+  #itemsTable td, #itemsTable .item-number,
+  #itemsTable .option-number, #itemsTable .printed-value,
+  #itemsTable .printed-value.url-value a {
+    color: #000000 !important;
+    text-shadow: none !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+  #itemsTable th, #itemsTable td {
+    border-color: #333333 !important;
+    border-style: solid !important;
+    /* Thickness is deliberately shared across header and body cells. */
+    border-width: var(--doc-border-width) !important;
+  }
+  #itemsTable a { color:#000000 !important; text-decoration: underline !important; }
+  #itemsTable .qr-box svg rect { fill: #ffffff !important; }
+  #itemsTable .qr-box svg path { fill: #000000 !important; }
+}
+</style>
+<style id="dynamicCompactPrintRules">
+/* Compact, content-driven rows. The QR image is always square, while cells can
+   grow vertically when product descriptions/URLs require more lines. */
+#itemsTable tr{height:auto}
+#itemsTable td{height:auto}
+#itemsTable .qr-cell .qr-box:not(.qr-ready){width:auto;height:auto;aspect-ratio:auto;min-height:0}
+#itemsTable .qr-cell .qr-box.qr-ready{width:min(104px,100%);height:auto;aspect-ratio:1}
+#itemsTable textarea.edit{overflow-y:hidden;resize:vertical}
+@media print{
+  /* Header subtitles are retained on screen but never consume print space. */
+  #itemsTable th small{display:none!important}
+  #itemsTable th{padding:1.8mm 1mm!important}
+  #itemsTable tbody.item-group tr,
+  #itemsTable tbody.item-group td{height:auto!important;min-height:0!important}
+  /* Empty/invalid QR entries must not add a 25mm blank square. */
+  #itemsTable .qr-box:not(.qr-ready){display:none!important}
+  #itemsTable .qr-cell .qr-box.qr-ready{display:block!important;width:min(var(--doc-qr-mm),100%)!important;height:auto!important;aspect-ratio:1!important}
+  #itemsTable .qr-box svg{width:100%!important;height:100%!important}
+  #itemsTable .qr-cell{padding:1mm .65mm!important}
+  #itemsTable td{padding:1.15mm 1.2mm!important}
+  #itemsTable .item-number{margin:0 0 1.2mm!important}
+  #itemsTable .option-number{display:none!important}
+  #itemsTable .alternative-separator td{padding:.45mm 1.2mm!important;text-align:center!important;vertical-align:middle!important;font-size:var(--doc-table-pt);font-weight:700;line-height:1.15;color:#000!important;background:#fff!important}
+}
+</style>
+<style id="commentsRules">
+.comments-box{min-width:900px;margin-top:12px;border:var(--doc-border-width) solid var(--doc-border-color);background:#fff;padding:9px 10px;font:12px/var(--doc-line-height) var(--doc-font-family);overflow-wrap:anywhere}
+.comments-label{display:block;font-weight:var(--doc-header-weight);color:#111;margin-bottom:5px}
+.comments-box textarea{display:block;width:100%;min-height:80px;border:1px solid #cedae2;border-radius:5px;padding:6px;font:inherit;color:var(--ink);background:#fff;resize:vertical;overflow-wrap:anywhere}
+@media print{
+ .comments-box{min-width:0!important;width:100%;margin:3mm 0 0;padding:0!important;min-height:0!important;border:0!important;background:transparent!important;color:#000!important;font:var(--doc-table-pt)/var(--doc-line-height) var(--doc-font-family);break-inside:avoid;page-break-inside:avoid}
+ .comments-box:not(.has-comments){display:none!important}
+ .comments-label{display:none!important}
+ .comments-box .printed-value{color:#000!important;white-space:pre-wrap;overflow-wrap:anywhere}
+}
+</style>
+<style id="refinedRules">
+[hidden]{display:none!important}
+.info details{margin-top:5px;color:var(--muted);max-width:830px}.info summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.review-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;margin-bottom:12px;border:1px solid #cedae2;border-radius:8px;background:white;color:var(--navy)}
+.comments-box{min-width:0;width:100%;border:1px solid #cedae2;border-radius:6px}
+.editable-group textarea.edit{border-color:#dce5ea;background:#fff}
+.editable-group textarea.edit:focus{border-color:#77bcb3;background:#eaf7f5}
+.editable-group .order-input:focus{border-color:#77bcb3}
+.order-mode{font-weight:600}.manual-review{color:#a83232!important}
+#itemsTable .alternative-separator td{text-align:center;font-weight:700;padding:2px 5px;line-height:1.15}
+@media screen{
+ body.review-mode #itemsTable tbody.editable-group{display:none!important}
+ body.review-mode #itemsTable tbody.print-copy{display:table-row-group!important}
+ body.review-mode #itemsTable .print-only{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;color:#111}
+ body.review-mode #itemsTable .required-value,body.review-mode #itemsTable .total-printed,body.review-mode #itemsTable .pack-printed{font-weight:700}
+ body.review-mode #itemsTable .total-printed,body.review-mode #itemsTable .pack-printed{margin-top:4px}
+ body.review-mode #itemsTable td{padding:6px 8px}
+ body.review-mode #itemsTable th small,body.review-mode .comments-label,body.review-mode #commentsInput,body.review-mode .doc-head,body.review-mode .doc-footnote,body.review-mode .bottom-controls,body.review-mode .info,body.review-mode #addTop,body.review-mode #resetButton,body.review-mode #settingsButton,body.review-mode .file-button{display:none!important}
+ body.review-mode #itemsTable .qr-box:not(.qr-ready),body.review-mode .comments-box:not(.has-comments){display:none!important}
+ body.review-mode .comments-box{border:none;padding:0;margin:12px 0 0}
+ body.review-mode #commentsPrint{display:block!important;white-space:pre-wrap}
+ body.review-mode #itemsTable .pack-result[data-warning="true"],body.review-mode #itemsTable .rounding-note{display:none!important}
+ body.review-mode #itemsTable .alternative-separator td{padding:2px 5px}
+}
+@media print{
+ #itemsTable .rounding-note,#itemsTable .pack-result[data-warning="true"],#itemsTable .legacy-note,#itemsTable .qr-msg{display:none!important}
+ #itemsTable .required-value,#itemsTable .total-printed,#itemsTable .pack-printed{overflow-wrap:anywhere}
+ .comments-box{border-radius:0}
+}
+</style>
+<style id="workflowRules">
+.workflow-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 12px;padding:10px 13px;border:1px solid #cedae2;border-radius:8px;background:#fff;font-size:12px;color:var(--navy)}
+.workflow-bar label{display:flex;align-items:center;gap:7px;font-weight:650}.workflow-bar select{font:inherit;max-width:min(350px,75vw);min-width:140px;padding:6px;border:1px solid #bccbd5;border-radius:6px;background:white;color:var(--ink)}
+.draft-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}.draft-controls input{accent-color:var(--teal)}#draftStatus{color:var(--muted);max-width:360px}
+.editable-group .order-input::placeholder{color:var(--ink);font-weight:750;opacity:1}.editable-group .pack-result[data-warning="false"]{display:none!important}
+.editable-group .order-input{font-weight:750;font-size:15px;text-align:center}.editable-group .order-input[aria-invalid="true"]{border-color:#a83232}
+.editable-group .order-mode{font-size:10px}.editable-group{scroll-margin-top:150px}
+@media screen{body.review-mode .workflow-bar{display:none!important}}
+@media print{.workflow-bar{display:none!important}}
+</style>
+<style id="auditRules">
+.option-head{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}.option-actions{display:flex;gap:3px}.option-actions button{font-size:10px;padding:2px 5px;line-height:1.4}.option-actions button:disabled{opacity:.35;cursor:default}
+#checkDialog{width:min(700px,calc(100% - 24px));max-height:85vh;padding:0;border:1px solid #b9cbd5;border-radius:12px;box-shadow:0 12px 40px #17334840;color:var(--ink);background:white;overflow:hidden}#checkDialog::backdrop{background:#17334866}.check-head{padding:16px 18px 12px;border-bottom:1px solid #dce5ea;display:flex;align-items:center;justify-content:space-between;gap:8px}.check-head h2{font-size:18px;margin:0}.check-summary{padding:10px 18px;margin:0;color:var(--muted);font-size:13px}.check-list{overflow-y:auto;max-height:48vh;padding:0 18px 10px}.check-entry{display:flex;text-align:left;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;border-bottom:1px solid #e3eaee;border-radius:0;padding:10px 0;font-weight:500}.check-entry strong{display:block;font-size:12px;color:var(--navy)}.check-entry span{font-size:12px}.check-entry .check-go{white-space:nowrap;color:var(--teal);font-weight:700}.check-foot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid #dce5ea;padding:12px 18px}.audit-clean{padding:12px 0;font-weight:650;color:var(--teal)}.check-focus{outline:3px solid #72cbbd!important;outline-offset:2px}
+@media print{#checkDialog{display:none!important}}
+</style>
+<style id="reuseLibraryRules">
+#reuseDialog{width:min(720px,calc(100% - 24px));max-height:90vh;padding:0;border:1px solid #b9cbd5;border-radius:12px;box-shadow:0 12px 40px #17334840;color:var(--ink);background:white;overflow:auto}
+#reuseDialog::backdrop{background:#17334866}.library-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:0 18px 10px}.library-tools input{flex:1;min-width:150px;padding:8px;border:1px solid #bccbd5;border-radius:6px}.library-tools button{font-size:12px}.library-row{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:1px solid #e3eaee;cursor:pointer}.library-row input{margin-top:4px;accent-color:var(--teal);flex:none}.library-row strong,.library-row small{display:block;overflow-wrap:anywhere}.library-row small{color:var(--muted);font-size:12px}.library-row .library-detail{min-width:0;flex:1}.library-meta{font-size:12px;color:var(--muted);padding:0 18px 10px;overflow-wrap:anywhere}.library-note{font-size:12px;color:var(--muted);flex:1;align-self:center}#reuseDialog .check-list{max-height:42vh}button:disabled{opacity:.45;cursor:default}.workflow-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media print{#reuseDialog{display:none!important}}
+</style>
+<style id="orderDeskRules">
+#orderDesk{width:min(850px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px solid #b9cbd5;border-radius:12px;box-shadow:0 12px 40px #17334840;color:var(--ink);background:#fff;overflow:auto}#orderDesk::backdrop{background:#17334866}.desk-tools{padding:0 18px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.desk-tools input[type=search]{flex:1;min-width:160px;border:1px solid #bccbd5;padding:8px;border-radius:6px}.desk-list{padding:0 18px 10px;max-height:53dvh;overflow:auto}.desk-item{border-top:1px solid #dce5ea;padding:13px 0}.desk-item h3{font-size:14px;margin:0 0 2px;overflow-wrap:anywhere}.desk-item .desk-need{font-size:12px;color:var(--muted);margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.desk-select{width:100%;padding:8px;border:1px solid #bccbd5;background:white;border-radius:6px;font:inherit;color:var(--ink)}.desk-result{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;margin-top:9px}.desk-product{flex:1;min-width:160px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.desk-product small{display:block;color:var(--muted)}.desk-qty{font-size:23px;font-weight:800;line-height:1.2;color:var(--navy);overflow-wrap:anywhere}.desk-qty-label{font-size:11px;color:var(--muted);display:block}.desk-link{font-size:12px;color:var(--teal);font-weight:700}.desk-note{font-size:12px;color:#8b4220;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.desk-check{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:9px}.desk-check input{accent-color:var(--teal)}.desk-checked h3{color:var(--teal)}.desk-footer{padding:12px 18px;border-top:1px solid #dce5ea;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.desk-footer span{flex:1;font-size:12px;color:var(--muted)}
+@media print{#orderDesk{display:none!important}}
+</style>
+</head>
+<body>
+<header class="toolbar screen-only"><div class="toolbar-head">
+ <div class="brand">GeM Purchase Register<small>Medicines · reagents · consumables · equipment | Offline</small></div>
+ <div class="controls">
+  <button id="addTop" class="primary" type="button">+ Add required item</button>
+  <button id="reviewButton" type="button" aria-pressed="false">Review filled entries</button>
+  <button id="checkButton" type="button">Check entries</button>
+  <button id="orderDeskButton" type="button">Ordering view</button>
+  <button id="printButton" type="button">Print / Save PDF</button>
+  <button id="saveButton" type="button">Save entries (.json)</button>
+  <label class="file-button" for="importFile">Load entries <input id="importFile" class="hidden-file" type="file" accept=".json,application/json"></label>
+  <button id="resetButton" type="button">Start over</button>
+  <button id="settingsButton" class="settings-trigger" type="button" title="Document formatting" aria-label="Document formatting" aria-controls="formatPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="M19.4 13.5c.06-.47.06-2.53 0-3l1.5-1.17-1.5-2.6-1.8.7c-.5-.42-1.07-.75-1.7-.99l-.29-1.92h-3l-.3 1.92c-.63.24-1.2.57-1.7.99l-1.8-.7-1.5 2.6 1.5 1.17c-.06.47-.06 2.53 0 3l-1.5 1.17 1.5 2.6 1.8-.7c.5.42 1.07.75 1.7.99l.3 1.92h3l.29-1.92c.63-.24 1.2-.57 1.7-.99l1.8.7 1.5-2.6-1.5-1.17Z" transform="translate(-1 -1)"/></svg></button>
+ </div>
+</div>
+<div id="formatPanel" class="format-panel screen-only" hidden role="region" aria-label="Document formatting settings">
+ <div class="format-head"><strong>Document formatting</strong><button id="closeFormat" type="button" class="mini" aria-label="Close formatting">✕</button></div>
+ <p class="format-note">Change the whole document, like Word page layout. Changes apply immediately to the form and printed PDF.</p>
+ <div class="format-grid">
+  <label class="format-field"><span>Font family</span><select id="fontFamily" aria-label="Choose font family"><option value="Arial">Arial</option></select></label>
+  <label class="format-field"><span>Table text size (pt)</span><input id="tablePt" type="number" min="7" max="16" step="0.5" value="8.5"></label>
+  <label class="format-field format-wide"><span>Another font installed on this device</span><div class="format-inline"><input id="customFont" type="text" list="deviceFonts" placeholder="e.g. Calibri, Aptos, Noto Sans" maxlength="85" spellcheck="false" aria-label="Installed font name"><button id="findFonts" type="button" title="Ask browser for installed fonts, if supported">Find fonts</button></div><datalist id="deviceFonts"></datalist><span id="fontHint" class="font-message">Choose from the list or type an installed font name.</span></label>
+  <label class="format-field"><span>Column heading size (pt)</span><input id="headerPt" type="number" min="7" max="16" step="0.5" value="8.5"></label>
+  <label class="format-field"><span>Line spacing</span><select id="lineHeight"><option value="1.15">Compact (1.15)</option><option value="1.3" selected>Normal (1.3)</option><option value="1.5">Relaxed (1.5)</option><option value="1.75">Spacious (1.75)</option></select></label>
+  <label class="format-field"><span>Paper (A4)</span><select id="paperSize"><option value="A4 landscape">A4 landscape</option><option value="A4 portrait">A4 portrait</option></select></label>
+  <label class="format-field"><span>Page margins (mm)</span><select id="pageMargin"><option value="6">Narrow — 6 mm</option><option value="9" selected>Normal — 9 mm</option><option value="12">Medium — 12 mm</option><option value="15">Wide — 15 mm</option></select></label>
+  <label class="format-field"><span>QR code size (mm)</span><input id="qrMm" type="number" min="18" max="35" step="1" value="25"></label>
+  <label class="format-field"><span>Table borders</span><select id="borderSize"><option value="1" selected>Thin — 1 px (uniform)</option><option value="2">Medium — 2 px (uniform)</option><option value="3">Thick — 3 px (uniform)</option></select></label>
+  <label class="format-check format-wide"><input id="headerBold" type="checkbox" checked> Bold column headings</label>
+ </div>
+ <div class="format-actions"><button type="button" id="resetFormat">Restore formatting defaults</button><button type="button" class="primary" id="doneFormat">Done</button></div>
+</div></header>
+<main>
+ <div class="info screen-only"><div><strong>1.</strong> Enter item and total requirement. <strong>2.</strong> Enter product, packing and URL. <strong>3.</strong> Check GeM order qty (edit if needed). <strong>4.</strong> Review or print.<details><summary>Quantity examples &amp; ordering notes</summary>2000 ml and 2×50 ml → 20; 2 L and 4×100 ml → 5; 3 units and 1 unit → 3. Enter compatible units; a plain number is interpreted in the other field’s unit. Use manual order qty for mixed or unusual packing. Verify the selling unit and minimum order on GeM. Only filled alternatives print, separated by OR. Comments print only when entered.</details></div><div id="count" class="counter" aria-live="polite"></div></div>
+ <div class="workflow-bar screen-only" aria-label="Editing tools">
+  <label for="itemJump">Go to item <select id="itemJump"><option value="">Choose item…</option></select></label>
+  <div class="workflow-actions"><button type="button" id="reuseBackup" class="mini">Reuse from saved list</button><button type="button" id="undoList" class="mini" disabled title="Undo the most recent list change before making another edit">↶ Undo list change</button><input id="reuseFile" class="hidden-file" type="file" accept=".json,application/json" aria-label="Choose a previous GeM JSON backup"></div>
+  <div class="draft-controls"><label title="Stores a draft in this browser on this device only"><input type="checkbox" id="draftEnabled"> Keep local draft</label><button type="button" class="mini" id="restoreDraft" hidden>Restore draft</button><button type="button" class="mini" id="clearDraft" hidden>Delete draft</button><span id="draftStatus" role="status" aria-live="polite">Optional · this browser only</span></div>
+ </div>
+ <div class="review-banner screen-only" hidden>Review of filled entries only · Page breaks are determined in the browser’s print preview. <button type="button" id="backToEdit" class="mini">Back to editing</button></div>
+ <section class="paper"><header class="doc-head"><div><h1>GeM - Required Items &amp; Product Alternatives</h1><div class="doc-subtitle">Priority order: Option 1 → Option 2 → Option 3, subject to current stock and procurement rules.</div></div><div class="doc-meta">GeM product reference sheet<br>Links and stock should be rechecked before ordering.</div></header>
+ <div class="table-scroll"><table id="itemsTable" aria-label="GeM required items and three alternatives for each">
+  <colgroup><col class="col-a"><col class="col-b"><col class="col-c"><col class="col-d"><col class="col-e"></colgroup>
+  <thead><tr><th>A · REQUIRED ITEM &amp; QTY<small>Enter total once</small></th><th>B · PRODUCT NAME &amp; PACKING<small>Enter seller packing as listed on GeM</small></th><th>C · PRODUCT URL<small>HTTPS only · errors identify exact character</small></th><th>D · GeM ORDER QTY<small>Automatic or manually editable</small></th><th>E · PRODUCT QR CODE<small>Scans to URL in C</small></th></tr></thead>
+ </table></div>
+ <section class="comments-box" aria-label="Comments for the entire purchase list">
+  <label class="comments-label" for="commentsInput">COMMENTS</label>
+  <textarea id="commentsInput" class="screen-only" maxlength="10000" placeholder="Enter any comments or special instructions for the purchase (optional)." rows="3"></textarea>
+  <div id="commentsPrint" class="printed-value print-only"></div>
+ </section>
+ <footer class="doc-footnote"><span>Options are in preference order. If the first is unavailable, review the next listed option.</span><span>Product data is user-entered; examples are not verified GeM listings.</span></footer>
+ </section>
+ <div class="bottom-controls screen-only"><button id="addBottom" class="primary" type="button">+ Add another required item (3 more options)</button><span id="status" role="status" aria-live="polite">Ready to edit</span></div>
+</main>
+<dialog id="checkDialog" class="screen-only" aria-labelledby="checkTitle">
+ <div class="check-head"><h2 id="checkTitle">Purchase list check</h2><button type="button" id="closeCheck" aria-label="Close check">×</button></div>
+ <p class="check-summary" id="checkSummary" aria-live="polite"></p><div id="checkList" class="check-list"></div>
+ <div class="check-foot"><button type="button" id="editCheck">Back to editing</button><button type="button" id="checkedPrint" class="primary">Print / Save PDF</button></div>
+</dialog>
+<dialog id="reuseDialog" class="screen-only" aria-labelledby="reuseTitle">
+ <div class="check-head"><h2 id="reuseTitle">Reuse items from a saved list</h2><button type="button" id="closeReuse" aria-label="Close reuse dialog">×</button></div>
+ <p class="check-summary">Choose items to add to this register. Product names, seller packing and URLs are copied. Old required quantities, manual order quantities and comments are not copied.</p>
+ <div class="library-tools"><input id="reuseSearch" type="search" placeholder="Search item, product or packing" aria-label="Search saved items"><button type="button" id="selectVisible">Select shown</button><button type="button" id="clearSelection">Clear selection</button></div>
+ <div id="reuseMeta" class="library-meta" role="status" aria-live="polite"></div><div id="reuseList" class="check-list"></div>
+ <div class="check-foot"><span class="library-note">Recheck saved links and packing on GeM.</span><button type="button" id="cancelReuse">Cancel</button><button type="button" id="appendReuse" class="primary" disabled>Add selected items</button></div>
+</dialog>
+<dialog id="orderDesk" class="screen-only" aria-labelledby="orderDeskTitle">
+ <div class="check-head"><h2 id="orderDeskTitle">Ordering view</h2><button type="button" id="closeDesk" class="mini" aria-label="Close ordering view">✕</button></div>
+ <p class="check-summary">Choose one alternative per item. Open the product link and use the displayed GeM order quantity. Mark checked after verifying the listing. This is a temporary checklist, not an order submission or a change to your printed register.</p>
+ <div class="desk-tools"><input id="deskSearch" type="search" placeholder="Find an item or product…" aria-label="Search ordering view"><label class="desk-check"><input type="checkbox" id="deskPending"> Show unchecked only</label></div>
+ <div id="deskProgress" class="library-meta" aria-live="polite"></div><div id="deskList" class="desk-list"></div>
+ <div class="desk-footer"><span id="deskStatus" role="status" aria-live="polite">Check current selling unit, stock and order limits on GeM.</span><button id="deskReset" type="button">Reset checklist</button><button id="deskDone" class="primary" type="button">Done</button></div>
+</dialog>
+<script>
+/* QR library with bundled licenses retained below. */
+/* Offline QR encoder: original implementation by Kazuhiko Arase (MIT license); node adaptation from qrcode-terminal. */
+(function(){
+const __modules = {}; const __cache={};
+function __require(key){ if(__cache[key])return __cache[key].exports; if(!__modules[key])throw new Error("Missing QR module: "+key); const module={exports:{}}; __cache[key]=module; __modules[key](module,module.exports,(path)=>__require(path.replace(/^\.\//,""))); return module.exports; }
+__modules["QRMode"] = function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+__modules["QRErrorCorrectLevel"] = function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+__modules["QRMaskPattern"] = function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+__modules["QRMath"] = function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+__modules["QRPolynomial"] = function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+__modules["QRRSBlock"] = function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+__modules["QRBitBuffer"] = function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+__modules["QRUtil"] = function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+__modules["QR8bitByte"] = function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+__modules["index"] = function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+window.QRCodeOffline = __require("index"); window.QRErrorCorrectLevelOffline = __require("QRErrorCorrectLevel");})();
+</script>
+<script>
+(function(){
+'use strict';
+const rowsEl=document.getElementById('itemsTable');
+const statusEl=document.getElementById('status');
+let nextId=1;
+const EXAMPLE_URL='https://mkp.gem.gov.in/biochemistry-reagent-kit-human-samples/autospan-liquid-gold-glucose-god-pod-end-point/p-5116877-97210941045-cat.html#variant_id=5116877-97210941045';
+const EMPTY=()=>({id:nextId++,required:'',qty:'',legacyQty:[],options:Array.from({length:3},()=>({name:'',url:'',pack:'',manualQty:''}))});
+let groups=[EMPTY()];
+const commentsInput=document.getElementById('commentsInput');
+const commentsPrint=document.getElementById('commentsPrint');
+function updateComments(){const value=commentsInput.value;commentsPrint.textContent=value;commentsPrint.closest('.comments-box').classList.toggle('has-comments',value.trim().length>0);}
+function setComments(value){commentsInput.value=String(value??'').slice(0,10000);updateComments();}
+commentsInput.addEventListener('input',updateComments);
+/* Formatting is deliberately separate from row data; older JSON backups still load. */
+const FORMAT_DEFAULTS={font:'Arial',tablePt:8.7,headerPt:8.4,lineHeight:1.3,paperSize:'A4 landscape',pageMargin:9,qrMm:25,borderSize:1,headerBold:true};
+let formatting={...FORMAT_DEFAULTS};
+const fmtIds={font:'fontFamily',tablePt:'tablePt',headerPt:'headerPt',lineHeight:'lineHeight',paperSize:'paperSize',pageMargin:'pageMargin',qrMm:'qrMm',borderSize:'borderSize',headerBold:'headerBold'};
+const fontsCommon=['Arial','Aptos','Calibri','Cambria','Segoe UI','Verdana','Tahoma','Georgia','Times New Roman','Trebuchet MS','Helvetica','Garamond','Courier New','Noto Sans','Noto Serif','Liberation Sans','Liberation Serif','DejaVu Sans','DejaVu Serif','Roboto','Open Sans'];
+const deviceFonts=new Set();
+const fontSelect=document.getElementById('fontFamily');
+const customFontInput=document.getElementById('customFont');
+const hint=document.getElementById('fontHint');
+function cleanFont(v){return String(v||'Arial').replace(/[^a-zA-Z0-9 ._\-]/g,'').trim().slice(0,85)||'Arial';}
+function likelyInstalled(fontName){
+ try{
+  if(fontName==='Arial'||fontName==='Times New Roman'||fontName==='Courier New')return true;
+  const ctx=document.createElement('canvas').getContext('2d');if(!ctx)return false;
+  const phrase='mmmmmmlliWQ@#0123456789';
+  return ['monospace','sans-serif','serif'].every(fallback=>{
+   ctx.font='42px '+fallback;const baseline=ctx.measureText(phrase).width;
+   ctx.font='42px "'+cleanFont(fontName)+'",'+fallback;
+   return Math.abs(ctx.measureText(phrase).width-baseline)>.01;
+  });
+ }catch(_){return false;}
+}
+function updateFontOptions(){
+ const current=formatting.font;const options=['System default',...new Set([...fontsCommon.filter(likelyInstalled),...deviceFonts, current])];
+ fontSelect.replaceChildren();
+ options.forEach(font=>{const o=document.createElement('option');o.value=font==='System default'?'system-ui':font;o.textContent=font;fontSelect.append(o);});
+ const desired=current==='system-ui'?'system-ui':current;
+ fontSelect.value=desired;if(!fontSelect.value){const opt=document.createElement('option');opt.value=desired;opt.textContent=desired;fontSelect.append(opt);fontSelect.value=desired;}
+ const datalist=document.getElementById('deviceFonts');datalist.replaceChildren();
+ [...new Set([...fontsCommon,...deviceFonts])].sort((a,b)=>a.localeCompare(b)).forEach(font=>{const option=document.createElement('option');option.value=font;datalist.append(option);});
+}
+function normalizeFormatting(raw){
+ const t={...FORMAT_DEFAULTS};if(!raw||typeof raw!=='object')return t;
+ t.font=String(raw.font)==='system-ui'?'system-ui':cleanFont(raw.font||t.font);
+ for(const [key,min,max] of [['tablePt',7,16],['headerPt',7,16],['pageMargin',6,15],['qrMm',18,35],['borderSize',1,3]]){
+  const val=Number(raw[key]);if(Number.isFinite(val))t[key]=Math.min(max,Math.max(min,val));
+ }
+ if([1.15,1.3,1.5,1.75].includes(Number(raw.lineHeight)))t.lineHeight=Number(raw.lineHeight);
+ if(['A4 landscape','A4 portrait'].includes(raw.paperSize))t.paperSize=raw.paperSize;
+ if(typeof raw.headerBold==='boolean')t.headerBold=raw.headerBold;
+ return t;
+}
+function applyFormatting(syncFields=true){
+ const f=formatting;
+ document.documentElement.style.setProperty('--doc-font-family',f.font==='system-ui'?'system-ui, Arial, sans-serif':'"'+cleanFont(f.font)+'", Arial, sans-serif');
+ document.documentElement.style.setProperty('--doc-table-pt',f.tablePt+'pt');
+ document.documentElement.style.setProperty('--doc-header-pt',f.headerPt+'pt');
+ document.documentElement.style.setProperty('--doc-line-height',String(f.lineHeight));
+ document.documentElement.style.setProperty('--doc-header-weight',f.headerBold?'800':'500');
+ document.documentElement.style.setProperty('--doc-qr-mm',f.qrMm+'mm');
+ document.documentElement.style.setProperty('--doc-border-width',f.borderSize+'px');
+ rowsEl.style.fontSize=(f.tablePt*4/3).toFixed(2)+'px';
+ [...rowsEl.querySelectorAll('th')].forEach(th=>th.style.fontSize=(f.headerPt*4/3).toFixed(2)+'px');
+ document.getElementById('pageFormatRules').textContent='@page{size:'+f.paperSize+';margin:'+f.pageMargin+'mm}';
+ requestAnimationFrame(autoSizeAllEntries);
+ if(syncFields){updateFontOptions();for(const [key,id] of Object.entries(fmtIds)){
+  const el=document.getElementById(id);if(key==='headerBold')el.checked=f[key];else el.value=String(f[key]);
+ }customFontInput.value='';}
+}
+function setFormattingKey(key,value){
+ const copy={...formatting,[key]:value};formatting=normalizeFormatting(copy);
+ applyFormatting(false);
+}
+updateFontOptions();applyFormatting();
+Object.entries(fmtIds).forEach(([key,id])=>{
+ document.getElementById(id).addEventListener(key==='headerBold'?'change':'input',ev=>{
+  const v=key==='headerBold'?ev.target.checked:key==='font'||key==='paperSize'?ev.target.value:Number(ev.target.value);
+  if(ev.target.value===''&&key!=='headerBold')return;
+  setFormattingKey(key,v);
+  if(key==='font')customFontInput.value='';
+ });
+});
+customFontInput.addEventListener('input',()=>{const font=customFontInput.value.trim();if(font){setFormattingKey('font',font);updateFontOptions();}});
+document.getElementById('findFonts').addEventListener('click',async()=>{
+ if(typeof window.queryLocalFonts!=='function'){
+  hint.textContent='Your browser cannot list installed fonts. Type any installed font name above.';return;
+ }
+ try{
+  const fonts=await window.queryLocalFonts();fonts.forEach(f=>{if(f.family)deviceFonts.add(cleanFont(f.family));});
+  updateFontOptions();hint.textContent='Found '+deviceFonts.size+' installed font families. Select one above.';
+ }catch(_){hint.textContent='Font access was not allowed. You can still enter an installed font name.';}
+});
+const panel=document.getElementById('formatPanel');const settingsButton=document.getElementById('settingsButton');
+function toggleFormat(open){panel.hidden=!open;settingsButton.setAttribute('aria-expanded',String(open));if(open)document.getElementById('fontFamily').focus();}
+settingsButton.addEventListener('click',()=>toggleFormat(panel.hidden));
+document.getElementById('closeFormat').addEventListener('click',()=>toggleFormat(false));
+document.getElementById('doneFormat').addEventListener('click',()=>toggleFormat(false));
+document.getElementById('resetFormat').addEventListener('click',()=>{formatting={...FORMAT_DEFAULTS};applyFormatting();hint.textContent='Formatting reset to default.';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){toggleFormat(false);settingsButton.focus();}});
+document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!settingsButton.contains(e.target))toggleFormat(false);});
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* Return a specific, human-readable diagnosis, including the exact offending character.
+   Built-in URL() parsing is permissive: it may quietly remove line breaks, encode
+   invalid characters, or accept malformed percent escapes. Check raw input first. */
+function inspectHTTPS(v){
+ const original=String(v??'');
+ if(original==='')return {state:'empty'};
+ const invalid=(message,start=-1,length=0)=>({state:'invalid',message,start,length});
+ let offset=0;
+ for(const ch of original){
+  const code=ch.codePointAt(0);
+  let label='',tip='Remove it or replace it with the correct URL character.';
+  if(ch===' '){label='space (U+0020)';tip='Remove the space; links cannot contain unencoded spaces.';}
+  else if(ch==='\t'){label='tab (U+0009)';tip='Remove the tab; it may have been inserted while copying.';}
+  else if(ch==='\r'||ch==='\n'){label='line break (U+'+code.toString(16).toUpperCase().padStart(4,'0')+')';tip='Join the broken URL into a single line.';}
+  else if(ch==='\u00A0'){label='non-breaking space (U+00A0)';tip='Replace or remove this invisible-looking space.';}
+  else if(ch==='\u200B'){label='zero-width space (U+200B)';tip='Delete this invisible character, often introduced by copying.';}
+  else if(ch==='\u200C'||ch==='\u200D'||ch==='\u2060'||ch==='\uFEFF'||ch==='\u00AD'){
+   label='invisible character (U+'+code.toString(16).toUpperCase().padStart(4,'0')+')';tip='Delete this hidden character.';
+  }
+  else if(code<=31||code===127){label='control character (U+'+code.toString(16).toUpperCase().padStart(4,'0')+')';tip='Remove this non-printing character.';}
+  else if(/[<>"`{}|^\\]/u.test(ch)){
+   label='"'+ch+'" (U+'+code.toString(16).toUpperCase().padStart(4,'0')+')';
+   tip=ch==='\\'?'Use a forward slash (/) instead of a backslash.':'Remove this character or use the correctly encoded link.';
+  }
+  if(label)return invalid('Invalid character: '+label+' at position '+(Array.from(original.slice(0,offset)).length+1)+'. '+tip,offset,ch.length);
+  offset+=ch.length;
+ }
+ for(let i=0;i<original.length;i++){
+  if(original[i]==='%'&&!/^[0-9a-fA-F]{2}$/.test(original.slice(i+1,i+3))){
+   return invalid('Invalid character: "%" at position '+(Array.from(original.slice(0,i)).length+1)+'. A percent sign must be followed by two hexadecimal digits (for example, %20 for a space).',i,1);
+  }
+ }
+ if(/^http:\/\//i.test(original))return invalid('This link starts with http://, not https://. Use the secure HTTPS product link if the website provides one.',0,7);
+ if(!/^https:\/\//i.test(original))return invalid('Incorrect or missing HTTPS prefix. The URL must begin with https:// (including both forward slashes).',0,Math.min(original.length,8));
+ if(original.length===8)return invalid('Website address missing after https://. Paste the full product link.',8,0);
+ try{
+  const u=new URL(original);
+  if(u.protocol!=='https:'||!u.hostname)return invalid('Missing or invalid website address. Check the part immediately after https://.');
+  if(u.username||u.password)return invalid('For safety, remove user information before the @ sign in the website address.');
+  return {state:'valid',href:u.href};
+ }catch(_){return invalid('Unable to read this URL. Check the website address, port number and URL punctuation.');}
+}
+function svgQR(value){
+ const qr=new QRCodeOffline(0,QRErrorCorrectLevelOffline.M);qr.addData(value);qr.make();
+ const n=qr.getModuleCount(),pad=4,segments=[];
+ for(let y=0;y<n;y++){let x=0;while(x<n){if(!qr.isDark(y,x)){x++;continue;}const first=x;while(x<n&&qr.isDark(y,x))x++;segments.push('M'+(first+pad)+' '+(y+pad)+'h'+(x-first)+'v1h-'+(x-first)+'z');}}
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*pad)+' '+(n+2*pad)+'" role="img" aria-label="QR code for product link"><rect width="100%" height="100%" fill="white"/><path fill="#0c1820" d="'+segments.join('')+'"/></svg>';
+}
+function textArea(cls,role,i,j,placeholder,value,max=2500){
+ const label=role==='required'?`Required item ${i+1}`:`Required item ${i+1}, alternative ${j+1}, ${role}`;
+ return `<textarea class="edit ${cls}" data-field="${role}" ${j!==undefined?`data-alt="${j}"`:''} aria-label="${esc(label)}" placeholder="${esc(placeholder)}" maxlength="${max}" spellcheck="${role==='url'?'false':'true'}">${esc(value)}</textarea>`;
+}
+function printedDiv(cls=''){return `<div class="printed-value print-only ${cls}"></div>`;}
+/* Only calculate comparable quantities. Decimal arithmetic is exact, and packs are whole. */
+const unitAliases=new Map(Object.entries({tablet:'tablets',tab:'tablets',tabs:'tablets',capsule:'capsules',cap:'capsules',caps:'capsules',vial:'vials',ampoule:'ampoules',ampule:'ampoules',ampules:'ampoules',bottle:'bottles',strip:'strips',sachet:'sachets',piece:'units',pieces:'units',pc:'units',pcs:'units',unit:'units',no:'units',nos:'units',number:'units',numbers:'units',each:'units',ea:'units',set:'sets',machine:'machines',equipment:'units',instrument:'instruments',device:'devices',test:'tests',kit:'kits',pair:'pairs',roll:'rolls',tube:'tubes',syringe:'syringes',bag:'bags',box:'boxes',pack:'packs',millilitre:'ml',millilitres:'ml',milliliter:'ml',milliliters:'ml',litre:'l',litres:'l',liter:'l',liters:'l',gram:'g',grams:'g',kilogram:'kg',kilograms:'kg',milligram:'mg',milligrams:'mg'}));
+function parseQuantity(raw){
+ const m=String(raw).trim().replace(/\.$/,'').match(/^((?:\d{1,12}|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d{1,6})?|\.\d{1,6})\s*([\p{L}][\p{L}\s]*)?$/u);
+ if(!m)return null;
+ const [whole,frac='']=m[1].replace(/,/g,'').split('.');
+ if(whole.length>12)return null;
+ const value=BigInt(whole||'0')*1000000n+BigInt(frac.padEnd(6,'0'));
+ if(value<=0n)return null;
+ const text=(m[2]||'').trim().toLowerCase().replace(/\s+/g,' ');
+ return {value,unit:unitAliases.get(text)||text};
+}
+// A selling pack may contain multiple identical inner containers.
+// Only accept an explicit whole-number multiplier and one comparable unit.
+function parsePack(raw){
+ const simple=parseQuantity(raw);
+ if(simple)return {...simple,multiplied:false};
+ const m=String(raw).trim().match(/^(\d{1,12})\s*[xX×*]\s*(.+)$/u);
+ if(!m)return null;
+ const count=BigInt(m[1]), inner=parsePack(m[2]);
+ if(count<=0n||!inner)return null;
+ return {value:count*inner.value,unit:inner.unit,multiplied:true};
+}
+function quantityText(value){
+ const fraction=String(value%1000000n).padStart(6,'0').replace(/0+$/,'');
+ return String(value/1000000n)+(fraction?'.'+fraction:'');
+}
+const unitFactors={ml:['volume',1000n],l:['volume',1000000n],ul:['volume',1n],'µl':['volume',1n],'μl':['volume',1n],mg:['mass',1000n],g:['mass',1000000n],kg:['mass',1000000000n],mcg:['mass',1n]};
+function comparable(a,b){
+ if(!a.unit||!b.unit||a.unit===b.unit)return [a.value,b.value,a.unit||b.unit,1n];
+ const x=unitFactors[a.unit],y=unitFactors[b.unit];
+ if(x&&y&&x[0]===y[0])return [a.value*x[1],b.value*y[1],a.unit,x[1]];
+ return null;
+}
+function automaticCalculation(group,option){
+ const qty=group.qty.trim(),pack=option.pack.trim();
+ const active=!!(pack||option.name.trim()||option.url.trim());
+ if(!active)return {text:'',warning:false};
+ if(!qty||!pack)return {text:!qty?'Enter total required qty':'Enter seller packing',warning:true};
+ const required=parseQuantity(qty),perPack=parsePack(pack);
+ if(!required)return {text:'Check required qty (e.g. 2 units)',warning:true};
+ if(!perPack)return {text:'Check packing format',warning:true};
+ const pair=comparable(required,perPack);
+ if(!pair)return {text:'Units do not match',warning:true};
+ const [need,per,unit,factor]=pair;
+ const packs=(need+per-1n)/per;
+ const excess=packs*per-need;
+ const assumed=!!required.unit!==!!perPack.unit;
+ const detail=[assumed?'A missing unit was interpreted as '+unit+'. Verify the units.':'',excess>0n?'Rounded up to '+packs+' selling units. Verify excess supply.':''].filter(Boolean).join(' ');
+ return {text:String(packs),warning:false,excess:excess>0n,review:assumed,detail};
+}
+function packCalculation(group,option){
+ const raw=String(option.manualQty??'').trim();
+ const auto=automaticCalculation(group,option);
+ if(!raw)return {...auto,manual:false};
+ if(!/^\d{1,24}$/.test(raw)||BigInt(raw)<=0n)return {text:'Check manual order qty',warning:true,manual:true,invalid:true,detail:'Manual order quantity must be a positive whole number.'};
+ const value=BigInt(raw);
+ let detail='';
+ if(!auto.warning&&auto.text&&value!==BigInt(auto.text)){
+  detail='Manual order qty '+value+' differs from the calculated '+auto.text+'. Verify the quantity before ordering.';
+ }else if(auto.warning||!auto.text){
+  detail='Manual order qty '+value+' cannot be checked against the requirement and seller packing. Verify before ordering.';
+ }else if(auto.excess||auto.review){detail=auto.detail;}
+ return {text:String(value),warning:false,manual:true,review:!!detail,detail};
+}
+function groupHTML(group,i){
+ const first=i===0;
+ const placeRequired=first?'Eg: Glucose reagent / Centrifuge':'Eg: Required item name';
+ let result=`<tbody class="item-group editable-group" data-id="${group.id}">`;
+ group.options.forEach((opt,j)=>{
+  const placeProduct=first&&j===0?'Eg: Product make, model and specifications as listed on GeM':'Eg: Another suitable product name as listed on GeM';
+  const placeLink=first&&j===0?'Eg: '+EXAMPLE_URL:'Eg: https://mkp.gem.gov.in/...';
+  result+='<tr>';
+  if(j===0){result+=`<td class="required-cell" rowspan="3"><div class="item-number">ITEM ${String(i+1).padStart(2,'0')}</div>${textArea('required-name','required',i,undefined,placeRequired,group.required,600)}${printedDiv('required-value')}<div class="qty-entry screen-only"><label class="field-label" for="qty-${group.id}">Total required quantity</label><input id="qty-${group.id}" class="edit qty" data-field="qty" type="text" placeholder="Eg: 2000 ml / 2 units" maxlength="130" value="${esc(group.qty)}"></div>${printedDiv('total-printed')}<div class="legacy-note"></div><div class="group-tools screen-only"><button type="button" class="mini" data-action="up" title="Move required item up">↑ Up</button><button type="button" class="mini" data-action="down" title="Move required item down">↓ Down</button><button type="button" class="mini danger" data-action="remove" title="Delete all 3 alternatives for this required item">Remove</button><button type="button" class="mini" data-action="reuse" title="Copy item and product references; enter a new requirement">Reuse item</button></div></td>`;}
+  result+=`<td><div class="option-head"><div class="option-number">OPTION ${j+1}${j===0?' · FIRST CHOICE':j===1?' · SECOND CHOICE':' · THIRD CHOICE'}</div><div class="option-actions screen-only"><button type="button" class="mini" data-action="option-up" data-alt="${j}" ${j===0?'disabled':''} title="Move this alternative up" aria-label="Move option ${j+1} up">↑</button><button type="button" class="mini" data-action="option-down" data-alt="${j}" ${j===2?'disabled':''} title="Move this alternative down" aria-label="Move option ${j+1} down">↓</button><button type="button" class="mini danger" data-action="option-clear" data-alt="${j}" title="Clear this product alternative" aria-label="Clear option ${j+1}">Clear</button></div></div>${textArea('product-name','name',i,j,placeProduct,opt.name,1500)}${printedDiv()}<div class="pack-entry screen-only"><label class="field-label" for="pack-${group.id}-${j}">Seller packing</label><input id="pack-${group.id}-${j}" class="edit" data-field="pack" data-alt="${j}" type="text" placeholder="Eg: 2x50ml or 1 unit" maxlength="130" value="${esc(opt.pack)}"></div>${printedDiv('pack-printed')}</td>`;
+  result+=`<td>${textArea('link-input','url',i,j,placeLink,opt.url,2400)}<div class="link-tools screen-only"><a class="live-link" target="_blank" rel="noopener noreferrer" hidden>Open GeM link ↗</a><span class="link-note" role="status" aria-live="polite" hidden></span></div>${printedDiv('url-value')}</td>`;
+  result+=`<td class="order-cell"><div class="order-editor screen-only"><input class="edit order-input" type="text" inputmode="numeric" maxlength="24" data-field="manualQty" data-alt="${j}" aria-label="Item ${i+1}, option ${j+1}, GeM order quantity (type to override automatic calculation)" value="${esc(opt.manualQty??'')}"><span class="order-mode" aria-live="polite"></span><button type="button" class="mini order-reset" data-action="auto-qty" data-alt="${j}" hidden>Use auto</button></div><div class="pack-result" aria-live="polite"></div><div class="rounding-note"></div></td>`;
+  result+=`<td class="qr-cell"><div class="qr-box" role="img" aria-label="QR code for option ${j+1}"><span class="qr-msg">Paste a link</span></div></td>`;
+  result+='</tr>';
+ });
+ return result+'</tbody>';
+}
+/* Build a print-only copy with a true row span, so removing the first or
+   middle alternative cannot displace columns or leave blank table rows. */
+function updatePrintGroup(groupElement,group){
+ const previous=groupElement.previousElementSibling;
+ if(previous?.classList.contains('print-copy'))previous.remove();
+ const active=group.options.map(o=>[o.name,o.url,o.pack,o.manualQty??''].some(v=>v.trim()));
+ const count=active.filter(Boolean).length;
+ const hasRequirement=!!(group.required.trim()||group.qty.trim()||group.legacyQty.some(v=>v.trim()));
+ if(!count&&!hasRequirement)return;
+ const copy=groupElement.cloneNode(true);
+ copy.classList.remove('editable-group');copy.classList.add('print-copy');
+ copy.removeAttribute('data-id');
+ // No editable fields, controls or duplicate element IDs in the print copy.
+ copy.querySelectorAll('.screen-only,.edit').forEach(el=>el.remove());
+ copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ const rows=Array.from(copy.rows),required=copy.querySelector('.required-cell');
+ if(count){
+  const first=active.indexOf(true);
+  if(first!==0)rows[first].prepend(required);
+  rows.forEach((row,i)=>{if(!active[i])row.remove();});
+  // Insert a compact separator only between alternatives that will print.
+  const filledRows=rows.filter((row,i)=>active[i]);
+  filledRows.slice(1).forEach(row=>{
+   const separator=document.createElement('tr');
+   separator.className='alternative-separator';
+   const cell=separator.insertCell();
+   cell.colSpan=4;
+   cell.textContent='OR';
+   row.before(separator);
+  });
+  required.rowSpan=count*2-1;
+ }else{
+  // A requirement without a seller is still meaningful: print it without
+  // inventing an option or showing three blank alternatives.
+  rows.slice(1).forEach(row=>row.remove());
+  required.rowSpan=1;
+ }
+ copy.querySelectorAll('.option-head').forEach(el=>el.remove());
+ copy.querySelectorAll('.printed-value').forEach(el=>{if(!el.textContent.trim())el.remove();});
+ groupElement.before(copy);
+}
+function updatePreview(groupElement){
+ const gi=groups.find(g=>String(g.id)===groupElement.dataset.id); if(!gi)return;
+ const number=groups.indexOf(gi);
+ groupElement.querySelector('.item-number').textContent='ITEM '+String(number+1).padStart(2,'0');
+ const requiredPrinted=groupElement.querySelector('.required-value');requiredPrinted.textContent=gi.required;
+ groupElement.querySelector('.total-printed').textContent=gi.qty.trim()?'Total required: '+gi.qty.trim():'';
+ groupElement.querySelector('.legacy-note').textContent=gi.legacyQty.length&&!gi.qty.trim()?'Previous option quantities differ. Enter one total: '+gi.legacyQty.map((v,i)=>'Option '+(i+1)+': '+(v||'blank')).join('; '):'';
+ groupElement.querySelectorAll('tr').forEach((tr,j)=>{
+  const option=gi.options[j];
+  const p=tr.querySelectorAll('.printed-value'); // required field appears first for j=0
+  tr.querySelector('.product-name').setAttribute('aria-label',`Required item ${number+1}, option ${j+1}, product name`);
+  const tdName=tr.querySelectorAll('td')[j===0?1:0];
+  tdName.querySelector('.printed-value').textContent=option.name;
+  const tdUrl=tr.querySelectorAll('td')[j===0?2:1];
+  const urlPrint=tdUrl.querySelector('.printed-value');const openLink=tdUrl.querySelector('.live-link'),warn=tdUrl.querySelector('.link-note');
+  const check=inspectHTTPS(option.url);
+  const qrBox=tr.querySelector('.qr-box');const urlInput=tr.querySelector('.link-input');
+  const isValid=check.state==='valid',isInvalid=check.state==='invalid';
+  openLink.hidden=!isValid;warn.hidden=!isInvalid;
+  urlInput.classList.toggle('invalid-link',isInvalid);
+  urlInput.setAttribute('aria-invalid',String(isInvalid));
+  if(!warn.id)warn.id='url-warning-'+gi.id+'-'+j;
+  urlInput.setAttribute('aria-describedby',warn.id);
+  warn.textContent=isInvalid?check.message:'';
+  warn.dataset.start=isInvalid?String(check.start):'-1';
+  warn.dataset.length=isInvalid?String(check.length):'0';
+  urlPrint.replaceChildren();
+  if(isValid){
+   openLink.href=check.href;
+   const a=document.createElement('a');a.href=check.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=option.url;urlPrint.append(a);
+   try{if(qrBox.dataset.qrUrl!==check.href||!qrBox.querySelector('svg')){qrBox.innerHTML=svgQR(check.href);qrBox.dataset.qrUrl=check.href;}qrBox.setAttribute('aria-label','QR code for '+check.href);}
+   catch(error){qrBox.innerHTML='<span class="qr-msg invalid">URL too long for QR</span>';warn.hidden=false;warn.textContent='URL too long for QR code';}
+  }else{
+   openLink.removeAttribute('href');urlPrint.textContent=option.url;
+   qrBox.innerHTML='<span class="qr-msg'+(isInvalid?' invalid':'')+'">'+(isInvalid?'Fix URL':'Paste a link')+'</span>';
+  }
+  qrBox.classList.toggle('qr-ready',!!qrBox.querySelector('svg'));
+  const tdQty=tr.querySelectorAll('td')[j===0?3:2];
+  tdName.querySelector('.pack-printed').textContent=option.pack.trim()?'Packing: '+option.pack.trim():'';
+  const result=tdQty.querySelector('.pack-result'),calc=packCalculation(gi,option);
+  result.textContent=calc.text;result.dataset.warning=String(calc.warning);
+  const editor=tdQty.querySelector('.order-input'),mode=tdQty.querySelector('.order-mode');
+  const auto=automaticCalculation(gi,option);
+  editor.placeholder=!auto.warning&&auto.text?auto.text:'—';
+  editor.setAttribute('aria-invalid',String(!!calc.invalid));
+  mode.textContent=calc.manual?(calc.review?'Manual · verify':'Manual'):(auto.review?'Auto · verify units':'Auto');
+  mode.classList.toggle('manual-review',!!calc.review);
+  mode.title=calc.detail||'';
+  tdQty.querySelector('.order-reset').hidden=!calc.manual;
+  tdQty.querySelector('.rounding-note').textContent=calc.excess?'Rounded up':'';
+ });
+ groupElement.querySelector('[data-action="up"]').disabled=number===0;
+ groupElement.querySelector('[data-action="down"]').disabled=number===groups.length-1;
+ updatePrintGroup(groupElement,gi);
+ refreshCounts();
+}
+function autoSizeEntry(el){
+ if(!(el instanceof HTMLTextAreaElement))return;
+ el.style.height='auto';
+ // Respect the content height even when the URL wraps into many lines.
+ el.style.height=Math.max(36,el.scrollHeight+2)+'px';
+}
+function autoSizeAllEntries(){rowsEl.querySelectorAll('textarea.edit').forEach(autoSizeEntry);}
+function optionFilled(o){return [o.name,o.url,o.pack,o.manualQty??''].some(v=>v.trim());}
+function groupFilled(g){return !!(g.required.trim()||g.qty.trim()||g.legacyQty.some(v=>v.trim())||g.options.some(optionFilled));}
+function refreshCounts(){
+ const filled=groups.filter(groupFilled).length,alternatives=groups.reduce((n,g)=>n+g.options.filter(optionFilled).length,0);
+ document.getElementById('count').textContent=filled+' filled item'+(filled===1?'':'s')+' · '+alternatives+' filled option'+(alternatives===1?'':'s');
+ rowsEl.querySelectorAll('.print-copy .item-number').forEach((el,i)=>el.textContent='ITEM '+String(i+1).padStart(2,'0'));
+ const jump=document.getElementById('itemJump'), selected=jump.value;
+ const labels=groups.map((g,i)=>({id:String(g.id),name:String(i+1).padStart(2,'0')+' · '+(g.required.trim().replace(/\s+/g,' ').slice(0,75)||'Untitled item')}));
+ if(jump.dataset.labels!==JSON.stringify(labels)){
+  jump.replaceChildren(new Option('Choose item…',''),...labels.map(g=>new Option(g.name,g.id)));jump.dataset.labels=JSON.stringify(labels);jump.value=selected;
+ }
+}
+function reviewMode(on){
+ document.body.classList.toggle('review-mode',on);
+ const button=document.getElementById('reviewButton');button.textContent=on?'Back to editing':'Review filled entries';button.setAttribute('aria-pressed',String(on));
+ document.querySelector('.review-banner').hidden=!on;
+ if(!on)requestAnimationFrame(autoSizeAllEntries);
+}
+document.getElementById('reviewButton').addEventListener('click',()=>reviewMode(!document.body.classList.contains('review-mode')));
+document.getElementById('backToEdit').addEventListener('click',()=>reviewMode(false));
+function render(){
+ rowsEl.querySelectorAll('tbody.item-group').forEach(el=>el.remove());
+ rowsEl.insertAdjacentHTML('beforeend',groups.map(groupHTML).join('')); 
+ [...rowsEl.querySelectorAll('.editable-group')].forEach(updatePreview);
+ autoSizeAllEntries();
+ refreshCounts();
+}
+function report(message){statusEl.textContent=message;}
+function add(){if(groups.length>=500){alert('This register supports up to 500 items.');return;}groups.push(EMPTY());render();report('Added item '+groups.length+' with 3 alternatives.');const e=rowsEl.lastElementChild.querySelector('.required-name');e.focus();e.scrollIntoView({block:'center',behavior:'smooth'});}
+document.getElementById('itemJump').addEventListener('change',ev=>{
+ const el=rowsEl.querySelector('.editable-group[data-id="'+ev.target.value+'"]');
+ if(el){el.scrollIntoView({block:'start',behavior:'smooth'});el.querySelector('.required-name').focus({preventScroll:true});}
+ ev.target.value='';
+});
+document.getElementById('addTop').addEventListener('click',add);
+document.getElementById('addBottom').addEventListener('click',add);
+rowsEl.addEventListener('input',ev=>{
+ const field=ev.target.closest('[data-field]');if(!field)return;
+ const tbody=field.closest('.item-group');const group=groups.find(g=>String(g.id)===tbody.dataset.id);if(!group)return;
+ const key=field.dataset.field;
+ deskState.delete(group.id);
+ autoSizeEntry(field);
+ if(key==='required')group.required=field.value;
+ else if(key==='qty')group.qty=field.value;
+ else group.options[Number(field.dataset.alt)][key]=field.value;
+ updatePreview(tbody);
+});
+rowsEl.addEventListener('click',ev=>{
+ const button=ev.target.closest('button[data-action]');if(!button)return;
+ const group=button.closest('.item-group');const pos=groups.findIndex(g=>String(g.id)===group.dataset.id);
+ if(pos<0)return;
+ const action=button.dataset.action;
+ if(['auto-qty','option-up','option-down','option-clear','remove'].includes(action))deskState.delete(groups[pos].id);
+ if(action==='auto-qty'){
+   const j=Number(button.dataset.alt);
+   groups[pos].options[j].manualQty='';
+   group.querySelector(`.order-input[data-alt="${j}"]`).value='';
+   updatePreview(group);report('Automatic order quantity restored.');return;
+ }
+ if(['option-up','option-down','option-clear'].includes(action)){
+  const j=Number(button.dataset.alt),g=groups[pos];let target=j;
+  if(action==='option-clear'){
+   if(!optionFilled(g.options[j]))return;
+   if(!confirm('Clear option '+(j+1)+'? The required item and other alternatives will remain.'))return;
+   g.options[j]={name:'',url:'',pack:'',manualQty:''};
+  }else{
+   target=j+(action==='option-up'?-1:1);if(target<0||target>2)return;
+   [g.options[j],g.options[target]]=[g.options[target],g.options[j]];
+  }
+  group.insertAdjacentHTML('afterend',groupHTML(g,pos));const replacement=group.nextElementSibling;
+  if(group.previousElementSibling?.classList.contains('print-copy'))group.previousElementSibling.remove();
+  group.remove();updatePreview(replacement);autoSizeAllEntries();
+  replacement.querySelector(`.product-name[data-alt="${target}"]`).focus({preventScroll:true});report(action==='option-clear'?'Alternative cleared.':'Alternative moved.');return;
+ }
+ if(action==='reuse'){
+  if(groups.length>=500){alert('This register supports up to 500 items.');return;}
+  if(!confirm('Copy this item and its product references? The new required quantity and manual order quantities will be blank.'))return;
+  const source=groups[pos],copy=EMPTY();copy.required=source.required;copy.options=source.options.map(o=>({name:o.name,url:o.url,pack:o.pack,manualQty:''}));
+  groups.splice(pos+1,0,copy);render();const el=rowsEl.querySelector('.editable-group[data-id="'+copy.id+'"]');el.scrollIntoView({block:'start'});el.querySelector('[data-field="qty"]').focus({preventScroll:true});report('Copied item references. Enter a new total requirement.');return;
+ }
+ if(action==='remove'){
+   if(groups.length===1){if(groupFilled(groups[0])&&!confirm('Clear this required item and its alternatives?'))return;groups=[EMPTY()];render();report('Cleared the only required item.');return;}
+   if(!confirm('Remove item '+(pos+1)+' and all three product alternatives?'))return;
+   groups.splice(pos,1);
+ }else if(action==='up'&&pos>0){[groups[pos-1],groups[pos]]=[groups[pos],groups[pos-1]];}
+ else if(action==='down'&&pos<groups.length-1){[groups[pos+1],groups[pos]]=[groups[pos],groups[pos+1]];}
+ render();report('Item list updated.');
+});
+function snapshot(){return JSON.stringify({format:'gem-alternatives-register',version:11,formatting,comments:commentsInput.value,groups:groups.map(({required,qty,legacyQty,options})=>({required,qty,legacyQty,options:options.map(o=>({...o,qty}))}))});}
+let lastSaved=snapshot();
+const DRAFT_KEY='gem-purchase-register-v11-local-draft';
+const draftEnabled=document.getElementById('draftEnabled'),draftStatus=document.getElementById('draftStatus'),restoreDraft=document.getElementById('restoreDraft'),clearDraft=document.getElementById('clearDraft');
+let draftTimer,storageOK=true,lastDraft='';
+function readDraft(){try{return localStorage.getItem(DRAFT_KEY);}catch(e){storageOK=false;return null;}}
+function draftControls(){const saved=readDraft();restoreDraft.hidden=!saved||draftEnabled.checked;clearDraft.hidden=!saved;if(!storageOK){draftEnabled.disabled=true;draftStatus.textContent='Local drafts unavailable in this browser. Use JSON backup.';}}
+function persistDraft(){
+ if(!draftEnabled.checked)return;
+ clearTimeout(draftTimer);
+ try{const data=snapshot();if(data!==lastDraft){localStorage.setItem(DRAFT_KEY,data);lastDraft=data;}draftStatus.textContent='Draft saved on this device';draftControls();}
+ catch(e){draftStatus.textContent='Draft could not be saved. Export JSON to protect your work.';draftEnabled.checked=false;draftControls();}
+}
+function queueDraft(){if(!draftEnabled.checked)return;clearTimeout(draftTimer);draftStatus.textContent='Saving local draft…';draftTimer=setTimeout(persistDraft,250);}
+draftEnabled.addEventListener('change',()=>{
+ if(draftEnabled.checked){if(readDraft()&&!confirm('Replace the existing local draft with this register? Choose Restore draft instead to recover it.')){draftEnabled.checked=false;return;}lastDraft='';persistDraft();}
+ else{clearTimeout(draftTimer);draftStatus.textContent='Local saving paused';draftControls();}
+});
+restoreDraft.addEventListener('click',()=>{
+ const raw=readDraft();if(!raw)return;
+ if(snapshot()!==lastSaved&&!confirm('Replace current entries with the local draft?'))return;
+ try{loadData(JSON.parse(raw));draftEnabled.checked=true;lastDraft='';persistDraft();report('Local draft restored. Export JSON for a portable backup.');}
+ catch(e){alert('Cannot restore this draft: '+e.message);}
+});
+clearDraft.addEventListener('click',()=>{
+ if(!confirm('Delete the local draft? Current on-screen entries will remain.'))return;
+ try{clearTimeout(draftTimer);localStorage.removeItem(DRAFT_KEY);draftEnabled.checked=false;lastDraft='';draftStatus.textContent='Local draft deleted';draftControls();}catch(e){draftStatus.textContent='Unable to delete the local draft.';}
+});
+document.addEventListener('input',queueDraft);document.addEventListener('change',queueDraft);document.addEventListener('click',ev=>{if(ev.target.closest('button'))queueDraft();});
+window.addEventListener('pagehide',persistDraft);
+window.addEventListener('beforeunload',e=>{persistDraft();if(snapshot()!==lastSaved&&(!draftEnabled.checked||lastDraft!==snapshot())){e.preventDefault();e.returnValue='';}});
+draftControls();if(!restoreDraft.hidden)draftStatus.textContent='A local draft is available to restore.';
+function download(filename,txt){const blob=new Blob([txt],{type:'application/json;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+document.getElementById('saveButton').addEventListener('click',()=>{const data=snapshot();download('GeM_Purchase_Register_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(JSON.parse(data),null,2));lastSaved=data;report('JSON backup downloaded.');});
+function loadData(data){
+  if(!data||data.format!=='gem-alternatives-register'||!Array.isArray(data.groups)||data.groups.length===0||data.groups.length>500)throw Error('Not a valid GeM alternatives backup.');
+  const imported=data.groups.map(g=>{
+   const old=[0,1,2].map(i=>String(g.options?.[i]?.qty??'').trim().slice(0,130));
+   const distinct=[...new Set(old.filter(Boolean))];
+   const legacyQty=Array.isArray(g.legacyQty)?g.legacyQty.slice(0,3).map(v=>String(v).slice(0,130)):(distinct.length>1?old:[]);
+   return {id:nextId++,required:String(g.required||'').slice(0,600),qty:String(g.qty??(distinct.length===1?distinct[0]:'')).slice(0,130),legacyQty,options:[0,1,2].map(i=>({name:String(g.options?.[i]?.name||'').slice(0,1500),url:String(g.options?.[i]?.url||'').slice(0,2400),pack:String(g.options?.[i]?.pack??'').slice(0,130),manualQty:String(g.options?.[i]?.manualQty??'').slice(0,24)}))};
+  });
+  deskState.clear();groups=imported;setComments(data.comments);if(data.formatting){formatting=normalizeFormatting(data.formatting);applyFormatting();}render();refreshUndo();
+}
+document.getElementById('importFile').addEventListener('change',async(ev)=>{
+ const file=ev.target.files?.[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(snapshot()!==lastSaved&&!confirm('Replace the current unsaved entries with this backup?')){ev.target.value='';return;}
+  loadData(data);lastSaved=snapshot();persistDraft();report('Loaded '+groups.length+' required items.');
+ }catch(err){alert('Could not load this file: '+err.message);report('Import failed.');}
+ ev.target.value='';
+});
+document.getElementById('resetButton').addEventListener('click',()=>{if(!confirm('Clear all required items, options, pack sizes, quantities, links and comments? Export JSON first if needed.'))return;deskState.clear();groups=[EMPTY()];setComments('');render();lastSaved=snapshot();if(draftEnabled.checked)persistDraft();report('Started a new register.');});
+window.addEventListener('resize',()=>autoSizeAllEntries());
+/* A single actionable checklist is shared by Check entries and Print. */
+const checkDialog=document.getElementById('checkDialog'),checkList=document.getElementById('checkList'),checkedPrint=document.getElementById('checkedPrint');
+function collectIssues(){
+ const issues=[];let itemNo=0,alternatives=0;
+ groups.forEach(g=>{
+  if(!groupFilled(g))return;
+  const i=++itemNo;
+  const addIssue=(field,message,j=null)=>issues.push({id:g.id,field,j,message,label:'Item '+i+' · '+(g.required.trim().replace(/\s+/g,' ').slice(0,75)||'Untitled item')+(j===null?'':' · Option '+(j+1))});
+  if(!g.required.trim())addIssue('required','Required item name missing.');
+  if(!g.qty.trim())addIssue('qty',g.legacyQty.some(v=>v.trim())?'Older option quantities differ. Enter one total requirement.':'Total requirement missing.');
+  if(!g.options.some(optionFilled))addIssue('name','No product alternative entered.',0);
+  const seen=new Set();
+  const el=rowsEl.querySelector('.editable-group[data-id="'+g.id+'"]');
+  g.options.forEach((o,j)=>{
+   if(!optionFilled(o))return;alternatives++;
+   if(!o.name.trim())addIssue('name','Product name missing.',j);
+   const check=inspectHTTPS(o.url);
+   if(check.state!=='valid')addIssue('url',check.state==='invalid'?check.message:'Product URL missing.',j);
+   else{
+    if(seen.has(check.href))addIssue('url','Same product URL already used in another option for this item.',j);
+    seen.add(check.href);
+    if(!el?.rows[j]?.querySelector('.qr-ready'))addIssue('url','QR code could not be generated for this URL.',j);
+   }
+   if(!o.pack.trim())addIssue('pack','Seller packing missing.',j);
+   const calc=packCalculation(g,o), auto=automaticCalculation(g,o);
+   if(calc.warning||calc.excess||calc.review){
+    if(!(calc.warning&&!calc.manual&&(!g.qty.trim()||!o.pack.trim()))){
+     const field=calc.manual?'manualQty':!parseQuantity(g.qty)?'qty':auto.warning?'pack':'manualQty';
+     addIssue(field,calc.detail||calc.text,field==='qty'?null:j);
+    }
+   }
+  });
+ });
+ return {issues,itemNo,alternatives,hasContent:!!(itemNo||commentsInput.value.trim())};
+}
+function showCheck(result){
+ const {issues,itemNo,alternatives,hasContent}=result;
+ document.getElementById('checkSummary').textContent=itemNo+' item(s) · '+alternatives+' alternative(s) · '+issues.length+' point(s) to review. Checks use your entered data, not live GeM listings.';
+ checkList.replaceChildren();
+ if(!issues.length){const msg=document.createElement('p');msg.className='audit-clean';msg.textContent=hasContent?'No entry issues found. Verify actual selling units, stock and order limits on GeM.':'Enter an item to begin.';checkList.append(msg);}
+ for(const issue of issues){
+  const b=document.createElement('button');b.type='button';b.className='check-entry';
+  const body=document.createElement('span'),label=document.createElement('strong'),text=document.createElement('span'),go=document.createElement('span');
+  label.textContent=issue.label;text.textContent=issue.message;go.textContent='Go to field →';go.className='check-go';body.append(label,text);b.append(body,go);
+  b.addEventListener('click',()=>{
+   checkDialog.close();reviewMode(false);
+   const group=rowsEl.querySelector('.editable-group[data-id="'+issue.id+'"]');
+   const field=group?.querySelector('[data-field="'+issue.field+'"]'+(issue.j===null?'':'[data-alt="'+issue.j+'"]'));
+   if(field){field.scrollIntoView({block:'center',inline:'nearest'});field.focus({preventScroll:true});field.classList.add('check-focus');field.addEventListener('blur',()=>field.classList.remove('check-focus'),{once:true});}
+  });checkList.append(b);
+ }
+ checkedPrint.disabled=!hasContent;checkedPrint.textContent=issues.length?'Print anyway':'Print / Save PDF';
+ if(!checkDialog.open)checkDialog.showModal();
+}
+function printNow(){updateComments();window.print();}
+function closeCheck(){checkDialog.close();}
+document.getElementById('closeCheck').addEventListener('click',closeCheck);
+document.getElementById('editCheck').addEventListener('click',()=>{closeCheck();reviewMode(false);});
+document.getElementById('checkButton').addEventListener('click',()=>showCheck(collectIssues()));
+checkedPrint.addEventListener('click',()=>{closeCheck();printNow();});
+document.getElementById('printButton').addEventListener('click',()=>{
+ const result=collectIssues();if(!result.hasContent||result.issues.length){showCheck(result);return;}printNow();
+});
+window.addEventListener('beforeprint',updateComments);
+/* Reuse references from a separate JSON backup, without replacing the current list. */
+const reuseDialog=document.getElementById('reuseDialog'),reuseFile=document.getElementById('reuseFile'),reuseSearch=document.getElementById('reuseSearch'),reuseList=document.getElementById('reuseList'),reuseMeta=document.getElementById('reuseMeta'),appendReuse=document.getElementById('appendReuse');
+let library=[],libraryName='',selectedLibrary=new Set();
+function normalizeReference(g){
+ const src=g&&typeof g==='object'?g:{};
+ return {required:String(src.required??'').slice(0,600),options:[0,1,2].map(i=>({name:String(src.options?.[i]?.name??'').slice(0,1500),pack:String(src.options?.[i]?.pack??'').slice(0,130),url:String(src.options?.[i]?.url??'').slice(0,2400),manualQty:''}))};
+}
+function visibleReferences(){const query=reuseSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return library.map((item,i)=>({item,i})).filter(({item})=>{const hay=[item.required,...item.options.flatMap(o=>[o.name,o.pack,o.url])].join(' ').toLocaleLowerCase();return query.every(word=>hay.includes(word));});}
+function updateLibraryMeta(){reuseMeta.textContent=libraryName+' · '+visibleReferences().length+' of '+library.length+' shown · '+selectedLibrary.size+' selected';appendReuse.disabled=selectedLibrary.size===0;appendReuse.textContent=selectedLibrary.size?'Add '+selectedLibrary.size+' selected item'+(selectedLibrary.size===1?'':'s'):'Add selected items';}
+function renderLibrary(){
+ reuseList.replaceChildren();const visible=visibleReferences();
+ for(const {item,i} of visible){
+  const label=document.createElement('label');label.className='library-row';
+  const check=document.createElement('input');check.type='checkbox';check.checked=selectedLibrary.has(i);check.addEventListener('change',()=>{if(check.checked)selectedLibrary.add(i);else selectedLibrary.delete(i);updateLibraryMeta();});
+  const detail=document.createElement('span');detail.className='library-detail';const name=document.createElement('strong');name.textContent=item.required.trim()||'Untitled item';detail.append(name);
+  const options=item.options.filter(optionFilled);if(!options.length){const small=document.createElement('small');small.textContent='No product references';detail.append(small);}
+  for(const o of options){const small=document.createElement('small');small.textContent=(o.name.trim()||o.url.trim()||'Unnamed product')+(o.pack.trim()?' · '+o.pack.trim():'');detail.append(small);}
+  label.append(check,detail);reuseList.append(label);
+ }
+ if(!visible.length){const p=document.createElement('p');p.className='check-summary';p.textContent='No matching saved items.';reuseList.append(p);}updateLibraryMeta();
+}
+document.getElementById('reuseBackup').addEventListener('click',()=>reuseFile.click());
+reuseFile.addEventListener('change',async()=>{
+ const file=reuseFile.files?.[0];reuseFile.value='';if(!file)return;
+ try{
+  if(file.size>20*1024*1024)throw Error('Backup exceeds 20 MB.');
+  const data=JSON.parse(await file.text());if(!data||data.format!=='gem-alternatives-register'||!Array.isArray(data.groups)||!data.groups.length||data.groups.length>500)throw Error('Not a valid GeM alternatives backup.');
+  library=data.groups.map(normalizeReference).filter(g=>g.required.trim()||g.options.some(optionFilled));if(!library.length)throw Error('No reusable items found.');
+  libraryName=file.name;selectedLibrary.clear();reuseSearch.value='';renderLibrary();reuseDialog.showModal();reuseSearch.focus();
+ }catch(e){alert('Cannot reuse saved items: '+e.message);}
+});
+reuseSearch.addEventListener('input',renderLibrary);
+document.getElementById('selectVisible').addEventListener('click',()=>{visibleReferences().forEach(({i})=>selectedLibrary.add(i));renderLibrary();});
+document.getElementById('clearSelection').addEventListener('click',()=>{selectedLibrary.clear();renderLibrary();});
+for(const id of ['closeReuse','cancelReuse'])document.getElementById(id).addEventListener('click',()=>reuseDialog.close());
+appendReuse.addEventListener('click',()=>{
+ if(!selectedLibrary.size)return;
+ const replaceBlank=groups.length===1&&!groupFilled(groups[0]);
+ if(groups.length-(replaceBlank?1:0)+selectedLibrary.size>500){alert('Adding these items would exceed the 500-item limit. Select fewer items.');return;}
+ const chosen=library.filter((_,i)=>selectedLibrary.has(i)).map(item=>({...EMPTY(),required:item.required,options:item.options.map(o=>({...o}))}));
+ if(replaceBlank)groups=[];groups.push(...chosen);reuseDialog.close();reviewMode(false);render();
+ const first=rowsEl.querySelector('.editable-group[data-id="'+chosen[0].id+'"]');first?.scrollIntoView({block:'start'});first?.querySelector('[data-field="qty"]').focus({preventScroll:true});report('Added '+chosen.length+' saved item reference(s). Enter fresh requirements.');
+});
+/* One-step undo for list operations, guarded against overwriting subsequent edits. */
+const undoList=document.getElementById('undoList');let undoState=null,pendingListChange=null;
+function refreshUndo(){if(undoState&&snapshot()!==undoState.after)undoState=null;undoList.disabled=!undoState;}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const action=b.dataset.action;
+ if(['addTop','addBottom','appendReuse','resetButton'].includes(b.id)||['up','down','remove','reuse','option-up','option-down','option-clear','auto-qty'].includes(action))pendingListChange={before:snapshot(),button:b};
+},true);
+document.addEventListener('click',ev=>{
+ if(pendingListChange){const before=pendingListChange.before;pendingListChange=null;const after=snapshot();if(before!==after)undoState={before,after};}refreshUndo();
+});
+for(const type of ['input','change'])document.addEventListener(type,refreshUndo);
+undoList.addEventListener('click',()=>{
+ refreshUndo();if(!undoState)return;const saved=undoState.before;undoState=null;loadData(JSON.parse(saved));reviewMode(false);refreshUndo();queueDraft();report('Last list change undone.');
+});
+
+/* Optional ordering workspace. Session-only; never changes the saved requirements or print copy. */
+const orderDesk=document.getElementById('orderDesk'),deskList=document.getElementById('deskList'),deskSearch=document.getElementById('deskSearch'),deskPending=document.getElementById('deskPending'),deskProgress=document.getElementById('deskProgress'),deskStatus=document.getElementById('deskStatus');
+const deskState=new Map();
+function deskSignature(g){return JSON.stringify([g.required,g.qty,g.legacyQty,g.options]);}
+function deskEntry(g){
+ const signature=deskSignature(g),old=deskState.get(g.id);
+ if(old?.signature===signature)return old;
+ const options=g.options.map((o,j)=>({o,j})).filter(({o})=>optionFilled(o));
+ const entry={signature,selected:options.length===1?options[0].j:null,checked:false};deskState.set(g.id,entry);return entry;
+}
+function deskText(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;return el;}
+function deskButton(text,fn){const el=deskText('button','mini',text);el.type='button';el.addEventListener('click',fn);return el;}
+async function deskCopy(value){
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);deskStatus.textContent='Copied order quantity: '+value;return;}}catch(e){}
+ // Older or local-file browsers may deny clipboard permission. Offer an explicit selectable value.
+ const field=document.createElement('input');field.type='text';field.value=value;field.readOnly=true;field.setAttribute('aria-label','Order quantity to copy');deskStatus.replaceChildren(document.createTextNode('Select and copy this quantity: '),field);field.focus();field.select();
+}
+function renderDesk(){
+ const active=groups.filter(groupFilled);const ids=new Set(active.map(g=>g.id));for(const id of deskState.keys())if(!ids.has(id))deskState.delete(id);
+ const query=deskSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+ const entries=active.map((g,i)=>({g,i,entry:deskEntry(g)}));const checked=entries.filter(x=>x.entry.checked).length;
+ deskList.replaceChildren();let shown=0;
+ for(const {g,i,entry} of entries){
+  if(deskPending.checked&&entry.checked)continue;
+  const hay=[g.required,g.qty,...g.options.flatMap(o=>[o.name,o.pack,o.url])].join(' ').toLocaleLowerCase();if(!query.every(word=>hay.includes(word)))continue;
+  shown++;const section=document.createElement('section');section.className='desk-item'+(entry.checked?' desk-checked':'');section.dataset.deskId=String(g.id);
+  section.append(deskText('h3','',String(i+1).padStart(2,'0')+' · '+(g.required.trim()||'Unnamed required item')),deskText('p','desk-need','Total required: '+(g.qty.trim()||'Not entered')));
+  const options=g.options.map((o,j)=>({o,j})).filter(({o})=>optionFilled(o));
+  if(!options.length){section.append(deskText('p','desk-note','No product alternatives entered.'));deskList.append(section);continue;}
+  const select=document.createElement('select');select.className='desk-select';select.setAttribute('aria-label','Choose product for '+(g.required||'item '+(i+1)));select.append(new Option('Choose one product alternative…',''));
+  for(const {o,j} of options){select.append(new Option('Option '+(j+1)+' · '+(o.name.trim()||'Unnamed product')+(o.pack.trim()?' — '+o.pack.trim():''),String(j)));}
+  select.value=entry.selected===null?'':String(entry.selected);
+  select.addEventListener('change',()=>{entry.selected=select.value===''?null:Number(select.value);entry.checked=false;deskStatus.textContent='Selection changed. Verify the new product before marking checked.';renderDesk();deskList.querySelector('[data-desk-id="'+g.id+'"] select')?.focus({preventScroll:true});});section.append(select);
+  if(entry.selected!==null){
+   const o=g.options[entry.selected],calc=packCalculation(g,o),url=inspectHTTPS(o.url),ready=!calc.warning&&/^\d+$/.test(calc.text)&&url.state==='valid'&&!!g.required.trim()&&!!g.qty.trim()&&!!o.name.trim()&&!!o.pack.trim();
+   const result=document.createElement('div');result.className='desk-result';const product=deskText('div','desk-product',o.name.trim()||'Unnamed product');product.append(deskText('small','',o.pack.trim()?'Packing: '+o.pack.trim():'Packing not entered'));result.append(product);
+   const qty=document.createElement('div');qty.append(deskText('span','desk-qty-label','GeM order qty'),deskText('div','desk-qty',!calc.warning&&calc.text?calc.text:'—'));result.append(qty);
+   if(!calc.warning&&/^\d+$/.test(calc.text))result.append(deskButton('Copy qty',()=>deskCopy(calc.text)));
+   if(url.state==='valid'){const a=deskText('a','desk-link','Open product ↗');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';result.append(a);}
+   section.append(result);
+   const notes=[];if(calc.warning||calc.review||calc.excess)notes.push(calc.detail||calc.text);if(url.state!=='valid')notes.push('Valid product URL required.');if(!g.required.trim()||!g.qty.trim()||!o.name.trim()||!o.pack.trim())notes.push('Complete missing item or product details in the editor.');if(notes.length)section.append(deskText('p','desk-note',notes.join(' ')));
+   const label=document.createElement('label');label.className='desk-check';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=entry.checked;checkbox.disabled=!ready;checkbox.addEventListener('change',()=>{entry.checked=checkbox.checked;renderDesk();deskStatus.textContent=entry.checked?'Marked checked. No order has been placed.':'Marked unchecked.';});label.append(checkbox,document.createTextNode(' Listing and order quantity checked'));section.append(label);
+  }
+  deskList.append(section);
+ }
+ deskProgress.textContent=checked+' of '+entries.length+' items checked · '+shown+' shown';
+ if(!shown)deskList.append(deskText('p','check-summary',entries.length?'No items match the current filter.':'Enter required items in the editor first.'));
+}
+document.getElementById('orderDeskButton').addEventListener('click',()=>{deskSearch.value='';deskPending.checked=false;deskStatus.textContent='Check current selling unit, stock and order limits on GeM.';renderDesk();orderDesk.showModal();deskSearch.focus();});
+deskSearch.addEventListener('input',renderDesk);deskPending.addEventListener('change',renderDesk);
+for(const id of ['closeDesk','deskDone'])document.getElementById(id).addEventListener('click',()=>orderDesk.close());
+document.getElementById('deskReset').addEventListener('click',()=>{if(!confirm('Reset all temporary product selections and checked marks? Your purchase list will not change.'))return;deskState.clear();renderDesk();deskStatus.textContent='Ordering checklist reset.';});
+
+// Optional local draft stays in this browser; JSON remains the portable backup.
+render();
+})();
+</script>
+</body>
+</html>
