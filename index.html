@@ -281,6 +281,179 @@ button.mini{padding:4px 6px;font-size:10px;font-weight:650;border-radius:5px}
 #orderDesk{width:min(850px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px solid #b9cbd5;border-radius:12px;box-shadow:0 12px 40px #17334840;color:var(--ink);background:#fff;overflow:auto}#orderDesk::backdrop{background:#17334866}.desk-tools{padding:0 18px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.desk-tools input[type=search]{flex:1;min-width:160px;border:1px solid #bccbd5;padding:8px;border-radius:6px}.desk-list{padding:0 18px 10px;max-height:53dvh;overflow:auto}.desk-item{border-top:1px solid #dce5ea;padding:13px 0}.desk-item h3{font-size:14px;margin:0 0 2px;overflow-wrap:anywhere}.desk-item .desk-need{font-size:12px;color:var(--muted);margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.desk-select{width:100%;padding:8px;border:1px solid #bccbd5;background:white;border-radius:6px;font:inherit;color:var(--ink)}.desk-result{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;margin-top:9px}.desk-product{flex:1;min-width:160px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.desk-product small{display:block;color:var(--muted)}.desk-qty{font-size:23px;font-weight:800;line-height:1.2;color:var(--navy);overflow-wrap:anywhere}.desk-qty-label{font-size:11px;color:var(--muted);display:block}.desk-link{font-size:12px;color:var(--teal);font-weight:700}.desk-note{font-size:12px;color:#8b4220;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.desk-check{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:9px}.desk-check input{accent-color:var(--teal)}.desk-checked h3{color:var(--teal)}.desk-footer{padding:12px 18px;border-top:1px solid #dce5ea;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.desk-footer span{flex:1;font-size:12px;color:var(--muted)}
 @media print{#orderDesk{display:none!important}}
 </style>
+
+
+<style id="appearanceTheme">
+.theme-select {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e2e8f0;
+    --navy: #e2e8f0;
+    --navy2: #cbd5e1;
+    --muted: #94a3b8;
+    --teal: #5eead4;
+    --mist: #183b3b;
+    --line: #475569;
+    --canvas: #0f172a;
+    --danger: #fca5a5;
+    --doc-border-color: #64748b;
+  }
+
+  html[data-theme="dark"] body {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  html[data-theme="dark"] :is(
+    .toolbar,
+    .paper,
+    .workflow-bar,
+    .format-panel,
+    .review-banner,
+    .comments-box,
+    #checkDialog,
+    #reuseDialog,
+    #orderDesk
+  ) {
+    background: #1e293b;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  html[data-theme="dark"] #itemsTable :is(th, td) {
+    background: #1e293b;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  html[data-theme="dark"] :is(
+    button,
+    .file-button,
+    input:not([type="checkbox"]),
+    textarea,
+    select
+  ) {
+    background: #334155;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  html[data-theme="dark"] button:hover {
+    background: #475569;
+  }
+
+  html[data-theme="dark"] button.primary {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+  }
+
+  html[data-theme="dark"] .info {
+    background: #163b3b;
+    color: var(--ink);
+    border-color: #285e61;
+  }
+
+  html[data-theme="dark"] :is(
+    .info strong,
+    .item-number,
+    .option-number,
+    .live-link,
+    .pack-result,
+    .desk-link
+  ) {
+    color: #5eead4;
+  }
+
+  html[data-theme="dark"] :is(
+    .field-label,
+    .doc-subtitle,
+    .doc-meta,
+    .doc-footnote,
+    .format-note,
+    .font-message,
+    .order-mode,
+    .qr-msg,
+    #status,
+    #draftStatus,
+    #deskStatus
+  ) {
+    color: var(--muted);
+  }
+
+  html[data-theme="dark"] :is(
+    .comments-label,
+    th small,
+    .printed-value
+  ) {
+    color: var(--ink) !important;
+  }
+
+  html[data-theme="dark"] .edit:focus {
+    background: #164e4a;
+    border-color: #5eead4;
+    color: var(--ink);
+  }
+
+  html[data-theme="dark"] ::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  html[data-theme="dark"] .qr-box.qr-ready {
+    background: #ffffff;
+  }
+
+  html[data-theme="dark"] :is(
+    .invalid-link,
+    [aria-invalid="true"]
+  ) {
+    background: #451a1a;
+    border-color: #f87171;
+  }
+
+  html[data-theme="dark"] :is(
+    .link-note,
+    .legacy-note,
+    .rounding-note,
+    .manual-review,
+    .desk-note,
+    .pack-result[data-warning="true"]
+  ) {
+    color: #fca5a5 !important;
+  }
+}
+</style>
+
+	
+<style id="appearanceContrastFix">
+@media screen {
+ html[data-theme="dark"] :is(.editable-group textarea.edit,.order-editor .order-input,.pack-entry .edit,.qty-entry .edit,.comments-box textarea,.format-field select,.format-field input,.workflow-bar select,.desk-select,.library-tools input,.desk-tools input) {background:#334155;color:var(--ink);border-color:var(--line)}
+ html[data-theme="dark"] :is(.editable-group textarea.edit,.order-editor .order-input,.pack-entry .edit,.qty-entry .edit,.comments-box textarea):focus {background:#164e4a;color:var(--ink);border-color:#5eead4}
+ html[data-theme="dark"] :is(#checkDialog,#reuseDialog,#orderDesk) {background:#1e293b;color:var(--ink);border-color:var(--line)}
+ html[data-theme="dark"] :is(.check-head,.check-foot,.check-entry,.library-row,.desk-item,.desk-footer,.format-actions,.doc-footnote) {border-color:var(--line)}
+ html[data-theme="dark"] :is(.check-summary,.library-meta,.library-note,.library-row small,.desk-item .desk-need,.desk-product small) {color:var(--muted)}
+ html[data-theme="dark"] :is(.edit.invalid-link,.edit[aria-invalid="true"],.order-input[aria-invalid="true"]) {background:#451a1a;border-color:#f87171}
+ html[data-theme="dark"] .qr-msg.invalid {color:#fca5a5}
+ html[data-theme="dark"] .printed-value a {color:#7dd3fc}
+ html[data-theme="dark"] button.danger {color:var(--danger)}
+ html[data-theme="dark"] .settings-trigger[aria-expanded="true"] {background:#164e4a;border-color:#5eead4}
+ html[data-theme="dark"] .editable-group .order-input::placeholder {color:var(--ink)!important}
+ html[data-theme="dark"] #itemsTable .alternative-separator td {color:var(--ink)}
+ html[data-theme="dark"] .file-button:hover {background:#475569}
+}
+</style>
 </head>
 <body>
 <header class="toolbar screen-only"><div class="toolbar-head">
@@ -294,6 +467,16 @@ button.mini{padding:4px 6px;font-size:10px;font-weight:650;border-radius:5px}
   <button id="saveButton" type="button">Save entries (.json)</button>
   <label class="file-button" for="importFile">Load entries <input id="importFile" class="hidden-file" type="file" accept=".json,application/json"></label>
   <button id="resetButton" type="button">Start over</button>
+	 
+<select id="appearanceSelect"
+        class="theme-select"
+        aria-label="Application appearance"
+        title="Choose application appearance">
+  <option value="system">🖥 System</option>
+  <option value="light">☀ Light</option>
+  <option value="dark">☾ Dark</option>
+</select>
+
   <button id="settingsButton" class="settings-trigger" type="button" title="Document formatting" aria-label="Document formatting" aria-controls="formatPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="M19.4 13.5c.06-.47.06-2.53 0-3l1.5-1.17-1.5-2.6-1.8.7c-.5-.42-1.07-.75-1.7-.99l-.29-1.92h-3l-.3 1.92c-.63.24-1.2.57-1.7.99l-1.8-.7-1.5 2.6 1.5 1.17c-.06.47-.06 2.53 0 3l-1.5 1.17 1.5 2.6 1.8-.7c.5.42 1.07.75 1.7.99l.3 1.92h3l.29-1.92c.63-.24 1.2-.57 1.7-.99l1.8.7 1.5-2.6-1.5-1.17Z" transform="translate(-1 -1)"/></svg></button>
  </div>
 </div>
@@ -2283,6 +2466,27 @@ document.getElementById('deskReset').addEventListener('click',()=>{if(!confirm('
 
 // Optional local draft stays in this browser; JSON remains the portable backup.
 render();
+})();
+</script>
+<script id="appearanceController">
+(function () {
+  const key = 'gem-register-appearance';
+  const selector = document.getElementById('appearanceSelect');
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference = 'system';
+  try { const saved = localStorage.getItem(key); if (['system','light','dark'].includes(saved)) preference = saved; } catch (_) {}
+  function applyTheme() {
+    document.documentElement.dataset.theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
+    selector.value = preference;
+  }
+  selector.addEventListener('change', function () {
+    preference = selector.value;
+    try { localStorage.setItem(key, preference); } catch (_) {}
+    applyTheme();
+  });
+  if (media.addEventListener) media.addEventListener('change', applyTheme);
+  else if (media.addListener) media.addListener(applyTheme);
+  applyTheme();
 })();
 </script>
 </body>
