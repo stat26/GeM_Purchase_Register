@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GeM Purchase Register | Requirements & Product Alternatives</title>
+<title>GeM Purchase Register Pro | Requirements & Product Alternatives</title>
 <style>
 :root{color-scheme:light;--ink:#182b3e;--navy:#19354b;--navy2:#234b64;--muted:#5d7181;--teal:#007e77;--mist:#edf7f7;--line:#cedae2;--canvas:#e9eff3;--danger:#a83232;--doc-font-family:Arial,sans-serif;--doc-table-pt:8.7pt;--doc-header-pt:8.4pt;--doc-line-height:1.3;--doc-header-weight:800;--doc-qr-mm:25mm;--doc-border-width:1px;--doc-border-color:#666}
 *{box-sizing:border-box}
@@ -454,16 +454,23 @@ button.mini{padding:4px 6px;font-size:10px;font-weight:650;border-radius:5px}
  html[data-theme="dark"] .file-button:hover {background:#475569}
 }
 </style>
-</head>
+<style id="proRules">
+.pro-search input{font:inherit;min-width:220px;width:min(420px,55vw);border:1px solid var(--line);border-radius:6px;padding:7px;background: white;color:var(--ink)}
+#itemsTable .pro-summary{display:none} #itemsTable .pro-summary td{padding:9px 12px;vertical-align:middle} .pro-summary-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pro-summary-line strong{flex:1;overflow-wrap:anywhere}.pro-summary-line span{color:var(--muted)}
+@media screen{body:not(.review-mode) #itemsTable .pro-summary.is-shown{display:table-row-group} #itemsTable .editable-group.pro-collapsed,#itemsTable .editable-group.pro-filtered{display:none!important}}
+@media print{#itemsTable .pro-summary{display:none!important}}
+#recoveryDialog{width:min(600px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--canvas);color:var(--ink);padding:16px}#recoveryDialog::backdrop{background:#17334866}.recovery-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+</style></head>
 <body>
 <header class="toolbar screen-only"><div class="toolbar-head">
- <div class="brand">GeM Purchase Register<small>Medicines · reagents · consumables · equipment | Offline</small></div>
+ <div class="brand">GeM Purchase Register Pro<small>Medicines · reagents · consumables · equipment | Offline</small></div>
  <div class="controls">
   <button id="addTop" class="primary" type="button">+ Add required item</button>
   <button id="reviewButton" type="button" aria-pressed="false">Review filled entries</button>
   <button id="checkButton" type="button">Check entries</button>
   <button id="orderDeskButton" type="button">Ordering view</button>
   <button id="printButton" type="button">Print / Save PDF</button>
+  <button id="excelExport" type="button">Export Excel (.xlsx)</button>
   <button id="saveButton" type="button">Save entries (.json)</button>
   <label class="file-button" for="importFile">Load entries <input id="importFile" class="hidden-file" type="file" accept=".json,application/json"></label>
   <button id="resetButton" type="button">Start over</button>
@@ -501,11 +508,12 @@ button.mini{padding:4px 6px;font-size:10px;font-weight:650;border-radius:5px}
  <div class="info screen-only"><div><strong>1.</strong> Enter item and total requirement. <strong>2.</strong> Enter product, packing and URL. <strong>3.</strong> Check GeM order qty (edit if needed). <strong>4.</strong> Review or print.<details><summary>Quantity examples &amp; ordering notes</summary>2000 ml and 2×50 ml → 20; 2 L and 4×100 ml → 5; 3 units and 1 unit → 3. Enter compatible units; a plain number is interpreted in the other field’s unit. Use manual order qty for mixed or unusual packing. Verify the selling unit and minimum order on GeM. Only filled alternatives print, separated by OR. Comments print only when entered.</details></div><div id="count" class="counter" aria-live="polite"></div></div>
  <div class="workflow-bar screen-only" aria-label="Editing tools">
   <label for="itemJump">Go to item <select id="itemJump"><option value="">Choose item…</option></select></label>
-  <div class="workflow-actions"><button type="button" id="reuseBackup" class="mini">Reuse from saved list</button><button type="button" id="undoList" class="mini" disabled title="Undo the most recent list change before making another edit">↶ Undo list change</button><input id="reuseFile" class="hidden-file" type="file" accept=".json,application/json" aria-label="Choose a previous GeM JSON backup"></div>
-  <div class="draft-controls"><label title="Stores a draft in this browser on this device only"><input type="checkbox" id="draftEnabled"> Keep local draft</label><button type="button" class="mini" id="restoreDraft" hidden>Restore draft</button><button type="button" class="mini" id="clearDraft" hidden>Delete draft</button><span id="draftStatus" role="status" aria-live="polite">Optional · this browser only</span></div>
+  <div class="workflow-actions"><button type="button" id="reuseBackup" class="mini">Reuse from saved list</button><button type="button" id="undoList" class="mini" disabled title="Undo last edit or list change">↶ Undo</button><button type="button" id="redoList" class="mini" disabled>↷ Redo</button><button type="button" id="recoveryButton" class="mini">Backup history</button><input id="reuseFile" class="hidden-file" type="file" accept=".json,application/json" aria-label="Choose a previous GeM JSON backup"></div>
+  <div class="draft-controls"><label title="Stores a draft in this browser on this device only"><input type="checkbox" id="draftEnabled"> Automatic local backup</label><button type="button" class="mini" id="restoreDraft" hidden>Restore draft</button><button type="button" class="mini" id="clearDraft" hidden>Delete draft</button><span id="draftStatus" role="status" aria-live="polite">Local backup · this browser only</span></div>
  </div>
+ <div class="workflow-bar screen-only pro-search"><label>Search items <input id="itemSearch" type="search" placeholder="Item, product, packing, URL…"></label><div class="workflow-actions"><button id="clearSearch" type="button" class="mini">Clear search</button><button id="collapseAll" type="button" class="mini">Collapse all</button><button id="expandAll" type="button" class="mini">Expand all</button></div><span id="searchCount" role="status"></span></div>
  <div class="review-banner screen-only" hidden>Review of filled entries only · Page breaks are determined in the browser’s print preview. <button type="button" id="backToEdit" class="mini">Back to editing</button></div>
- <section class="paper"><header class="doc-head"><div><h1>GeM - Required Items &amp; Product Alternatives</h1><div class="doc-subtitle">Priority order: Option 1 → Option 2 → Option 3, subject to current stock and procurement rules.</div></div><div class="doc-meta">GeM product reference sheet<br>Links and stock should be rechecked before ordering.</div></header>
+ <section class="paper"><header class="doc-head"><div><h1>GeM - Required Items &amp; Product Alternatives</h1><div class="doc-subtitle">Priority order: Option 1 → Option 2 → subsequent alternatives, subject to current stock and procurement rules.</div></div><div class="doc-meta">GeM product reference sheet<br>Links and stock should be rechecked before ordering.</div></header>
  <div class="table-scroll"><table id="itemsTable" aria-label="GeM required items and product alternatives">
   <colgroup><col class="col-a"><col class="col-b"><col class="col-c"><col class="col-d"><col class="col-e"></colgroup>
   <thead><tr><th>A · REQUIRED ITEM &amp; QTY<small>Enter total once</small></th><th>B · PRODUCT NAME &amp; PACKING<small>Enter seller packing as listed on GeM</small></th><th>C · PRODUCT URL<small>HTTPS only · errors identify exact character</small></th><th>D · GeM ORDER QTY<small>Automatic or manually editable</small></th><th>E · PRODUCT QR CODE<small>Scans to URL in C</small></th></tr></thead>
@@ -517,7 +525,7 @@ button.mini{padding:4px 6px;font-size:10px;font-weight:650;border-radius:5px}
  </section>
  <footer class="doc-footnote"><span>Options are in preference order. If the first is unavailable, review the next listed option.</span><span>Product data is user-entered; examples are not verified GeM listings.</span></footer>
  </section>
- <div class="bottom-controls screen-only"><button id="addBottom" class="primary" type="button">+ Add another required item (3 more options)</button><span id="status" role="status" aria-live="polite">Ready to edit</span></div>
+ <div class="bottom-controls screen-only"><button id="addBottom" class="primary" type="button">+ Add another required item</button><span id="status" role="status" aria-live="polite">Ready to edit</span></div>
 </main>
 <dialog id="checkDialog" class="screen-only" aria-labelledby="checkTitle">
  <div class="check-head"><h2 id="checkTitle">Purchase list check</h2><button type="button" id="closeCheck" aria-label="Close check">×</button></div>
@@ -538,6 +546,7 @@ button.mini{padding:4px 6px;font-size:10px;font-weight:650;border-radius:5px}
  <div id="deskProgress" class="library-meta" aria-live="polite"></div><div id="deskList" class="desk-list"></div>
  <div class="desk-footer"><span id="deskStatus" role="status" aria-live="polite">Check current selling unit, stock and order limits on GeM.</span><button id="deskReset" type="button">Reset checklist</button><button id="deskDone" class="primary" type="button">Done</button></div>
 </dialog>
+<dialog id="recoveryDialog" class="screen-only"><div class="format-head"><strong>Local backup history</strong><button type="button" id="closeRecovery" class="mini">Close</button></div><p>Restore an earlier saved version or download it as JSON. Backups are stored only in this browser.</p><div id="recoveryList"></div></dialog>
 <script>
 /* QR library with bundled licenses retained below. */
 /* Offline QR encoder: original implementation by Kazuhiko Arase (MIT license); node adaptation from qrcode-terminal. */
@@ -1808,7 +1817,7 @@ const rowsEl=document.getElementById('itemsTable');
 const statusEl=document.getElementById('status');
 let nextId=1;
 const EXAMPLE_URL='https://mkp.gem.gov.in/biochemistry-reagent-kit-human-samples/autospan-liquid-gold-glucose-god-pod-end-point/p-5116877-97210941045-cat.html#variant_id=5116877-97210941045';
-const EMPTY=()=>({id:nextId++,required:'',qty:'',legacyQty:[],options:Array.from({length:3},()=>({name:'',url:'',pack:'',manualQty:''}))});
+const EMPTY=()=>({id:nextId++,required:'',qty:'',legacyQty:[],options:Array.from({length:1},()=>({name:'',url:'',pack:'',manualQty:''}))});
 let groups=[EMPTY()];
 const commentsInput=document.getElementById('commentsInput');
 const commentsPrint=document.getElementById('commentsPrint');
@@ -2032,8 +2041,8 @@ function groupHTML(group,i){
   const placeProduct=first&&j===0?'Eg: Product make, model and specifications as listed on GeM':'Eg: Another suitable product name as listed on GeM';
   const placeLink=first&&j===0?'Eg: '+EXAMPLE_URL:'Eg: https://mkp.gem.gov.in/...';
   result+='<tr>';
-  if(j===0){result+=`<td class="required-cell" rowspan="${group.options.length}"><div class="item-number">ITEM ${String(i+1).padStart(2,'0')}</div>${textArea('required-name','required',i,undefined,placeRequired,group.required,600)}${printedDiv('required-value')}<div class="qty-entry screen-only"><label class="field-label" for="qty-${group.id}">Total required quantity</label><input id="qty-${group.id}" class="edit qty" data-field="qty" type="text" placeholder="Eg: 2000 ml / 2 units" maxlength="130" value="${esc(group.qty)}"></div>${printedDiv('total-printed')}<div class="legacy-note"></div><div class="group-tools screen-only"><button type="button" class="mini" data-action="up" title="Move required item up">↑ Up</button><button type="button" class="mini" data-action="down" title="Move required item down">↓ Down</button><button type="button" class="mini danger" data-action="remove" title="Delete all alternatives for this required item">Remove</button><button type="button" class="mini" data-action="reuse" title="Copy item and product references; enter a new requirement">Reuse item</button></div></td>`;}
-  result+=`<td><div class="option-head"><div class="option-number">OPTION ${j+1}${j===0?' · FIRST CHOICE':j===1?' · SECOND CHOICE':' · THIRD CHOICE'}</div><div class="option-actions screen-only"><button type="button" class="mini" data-action="option-up" data-alt="${j}" ${j===0?'disabled':''} title="Move this alternative up" aria-label="Move option ${j+1} up">↑</button><button type="button" class="mini" data-action="option-down" data-alt="${j}" ${j===group.options.length-1?'disabled':''} title="Move this alternative down" aria-label="Move option ${j+1} down">↓</button><button type="button" class="mini danger" data-action="option-clear" data-alt="${j}" title="Clear this product alternative" aria-label="Clear option ${j+1}">Clear</button><button type="button" class="mini danger" data-action="option-delete" data-alt="${j}" ${group.options.length===1?'disabled':''} title="Delete this option row" aria-label="Delete option ${j+1}">Delete</button></div></div>${textArea('product-name','name',i,j,placeProduct,opt.name,1500)}${printedDiv()}<div class="pack-entry screen-only"><label class="field-label" for="pack-${group.id}-${j}">Seller packing</label><input id="pack-${group.id}-${j}" class="edit" data-field="pack" data-alt="${j}" type="text" placeholder="Eg: 2x50ml or 1 unit" maxlength="130" value="${esc(opt.pack)}"></div>${printedDiv('pack-printed')}</td>`;
+  if(j===0){result+=`<td class="required-cell" rowspan="${group.options.length}"><div class="item-number">ITEM ${String(i+1).padStart(2,'0')}</div>${textArea('required-name','required',i,undefined,placeRequired,group.required,600)}${printedDiv('required-value')}<div class="qty-entry screen-only"><label class="field-label" for="qty-${group.id}">Total required quantity</label><input id="qty-${group.id}" class="edit qty" data-field="qty" type="text" placeholder="Eg: 2000 ml / 2 units" maxlength="130" value="${esc(group.qty)}"></div>${printedDiv('total-printed')}<div class="legacy-note"></div><div class="group-tools screen-only"><button type="button" class="mini" data-action="up" title="Move required item up">↑ Up</button><button type="button" class="mini" data-action="down" title="Move required item down">↓ Down</button><button type="button" class="mini danger" data-action="remove" title="Delete all alternatives for this required item">Remove</button><button type="button" class="mini" data-action="reuse" title="Copy item and product references; enter a new requirement">Reuse item</button><button type="button" class="mini" data-action="option-add">+ Add option</button><button type="button" class="mini" data-action="collapse">Collapse ▴</button></div></td>`;}
+  result+=`<td><div class="option-head"><div class="option-number">OPTION ${j+1}${j===0?' · FIRST CHOICE':j===1?' · SECOND CHOICE':j===2?' · THIRD CHOICE':''}</div><div class="option-actions screen-only"><button type="button" class="mini" data-action="option-up" data-alt="${j}" ${j===0?'disabled':''} title="Move this alternative up" aria-label="Move option ${j+1} up">↑</button><button type="button" class="mini" data-action="option-down" data-alt="${j}" ${j===group.options.length-1?'disabled':''} title="Move this alternative down" aria-label="Move option ${j+1} down">↓</button><button type="button" class="mini danger" data-action="option-clear" data-alt="${j}" title="Clear this product alternative" aria-label="Clear option ${j+1}">Clear</button><button type="button" class="mini" data-action="option-duplicate" data-alt="${j}" title="Duplicate this alternative">Duplicate</button><button type="button" class="mini danger" data-action="option-delete" data-alt="${j}" ${group.options.length===1?'disabled':''} title="Delete this option row" aria-label="Delete option ${j+1}">Delete</button></div></div>${textArea('product-name','name',i,j,placeProduct,opt.name,1500)}${printedDiv()}<div class="pack-entry screen-only"><label class="field-label" for="pack-${group.id}-${j}">Seller packing</label><input id="pack-${group.id}-${j}" class="edit" data-field="pack" data-alt="${j}" type="text" placeholder="Eg: 2x50ml or 1 unit" maxlength="130" value="${esc(opt.pack)}"></div>${printedDiv('pack-printed')}</td>`;
   result+=`<td>${textArea('link-input','url',i,j,placeLink,opt.url,2400)}<div class="link-tools screen-only"><a class="live-link" target="_blank" rel="noopener noreferrer" hidden>Open GeM link ↗</a><span class="link-note" role="status" aria-live="polite" hidden></span></div>${printedDiv('url-value')}</td>`;
   result+=`<td class="order-cell"><div class="order-editor screen-only"><input class="edit order-input" type="text" inputmode="numeric" maxlength="24" data-field="manualQty" data-alt="${j}" aria-label="Item ${i+1}, option ${j+1}, GeM order quantity (type to override automatic calculation)" value="${esc(opt.manualQty??'')}"><span class="order-mode" aria-live="polite"></span><button type="button" class="mini order-reset" data-action="auto-qty" data-alt="${j}" hidden>Use auto</button></div><div class="pack-result" aria-live="polite"></div><div class="rounding-note"></div></td>`;
   result+=`<td class="qr-cell"><div class="qr-box" role="img" aria-label="QR code for option ${j+1}"><span class="qr-msg">Paste a link</span></div></td>`;
@@ -2166,16 +2175,16 @@ function reviewMode(on){
 document.getElementById('reviewButton').addEventListener('click',()=>reviewMode(!document.body.classList.contains('review-mode')));
 document.getElementById('backToEdit').addEventListener('click',()=>reviewMode(false));
 function render(){
- rowsEl.querySelectorAll('tbody.item-group').forEach(el=>el.remove());
+ rowsEl.querySelectorAll('tbody.item-group,tbody.pro-summary').forEach(el=>el.remove());
  rowsEl.insertAdjacentHTML('beforeend',groups.map(groupHTML).join('')); 
  [...rowsEl.querySelectorAll('.editable-group')].forEach(updatePreview);
- autoSizeAllEntries();
+ applyItemView();autoSizeAllEntries();
  refreshCounts();
 }
 function report(message){statusEl.textContent=message;}
-function add(){if(groups.length>=500){alert('This register supports up to 500 items.');return;}groups.push(EMPTY());render();report('Added item '+groups.length+' with 3 alternatives.');const e=rowsEl.lastElementChild.querySelector('.required-name');e.focus();e.scrollIntoView({block:'center',behavior:'smooth'});}
+function add(){if(groups.length>=500){alert('This register supports up to 500 items.');return;}groups.push(EMPTY());itemSearch.value='';render();report('Added item '+groups.length+' with one alternative.');const e=rowsEl.lastElementChild.querySelector('.required-name');e.focus();e.scrollIntoView({block:'center',behavior:'smooth'});}
 document.getElementById('itemJump').addEventListener('change',ev=>{
- const el=rowsEl.querySelector('.editable-group[data-id="'+ev.target.value+'"]');
+ revealItem(Number(ev.target.value));const el=rowsEl.querySelector('.editable-group[data-id="'+ev.target.value+'"]');
  if(el){el.scrollIntoView({block:'start',behavior:'smooth'});el.querySelector('.required-name').focus({preventScroll:true});}
  ev.target.value='';
 });
@@ -2197,16 +2206,21 @@ rowsEl.addEventListener('click',ev=>{
  const group=button.closest('.item-group');const pos=groups.findIndex(g=>String(g.id)===group.dataset.id);
  if(pos<0)return;
  const action=button.dataset.action;
- if(['auto-qty','option-up','option-down','option-clear','option-delete','remove'].includes(action))deskState.delete(groups[pos].id);
+ if(action==='collapse'){collapsed.add(groups[pos].id);applyItemView();return;}
+ if(['auto-qty','option-up','option-down','option-clear','option-delete','option-add','option-duplicate','remove'].includes(action))deskState.delete(groups[pos].id);
  if(action==='auto-qty'){
    const j=Number(button.dataset.alt);
    groups[pos].options[j].manualQty='';
    group.querySelector(`.order-input[data-alt="${j}"]`).value='';
    updatePreview(group);report('Automatic order quantity restored.');return;
  }
- if(['option-up','option-down','option-clear','option-delete'].includes(action)){
+ if(['option-up','option-down','option-clear','option-delete','option-add','option-duplicate'].includes(action)){
   const j=Number(button.dataset.alt),g=groups[pos];let target=j;
-  if(action==='option-delete'){
+  if(action==='option-add'||action==='option-duplicate'){
+   if(g.options.length>=100){alert('Maximum 100 alternatives per item.');return;}
+   target=action==='option-add'?g.options.length:j+1;
+   g.options.splice(target,0,action==='option-add'?{name:'',url:'',pack:'',manualQty:''}:{...g.options[j]});
+  }else if(action==='option-delete'){
    if(g.options.length<=1)return;
    if(optionFilled(g.options[j])&&!confirm('Delete option '+(j+1)+' and its contents?'))return;
    g.options.splice(j,1);
@@ -2221,8 +2235,8 @@ rowsEl.addEventListener('click',ev=>{
   }
   group.insertAdjacentHTML('afterend',groupHTML(g,pos));const replacement=group.nextElementSibling;
   if(group.previousElementSibling?.classList.contains('print-copy'))group.previousElementSibling.remove();
-  group.remove();updatePreview(replacement);autoSizeAllEntries();
-  replacement.querySelector(`.product-name[data-alt="${target}"]`).focus({preventScroll:true});report(action==='option-delete'?'Alternative deleted.':action==='option-clear'?'Alternative cleared.':'Alternative moved.');return;
+  group.remove();updatePreview(replacement);applyItemView();autoSizeAllEntries();
+  replacement.querySelector(`.product-name[data-alt="${target}"]`).focus({preventScroll:true});report(action==='option-add'?'Alternative added.':action==='option-duplicate'?'Alternative duplicated.':action==='option-delete'?'Alternative deleted.':action==='option-clear'?'Alternative cleared.':'Alternative moved.');return;
  }
  if(action==='reuse'){
   if(groups.length>=500){alert('This register supports up to 500 items.');return;}
@@ -2238,23 +2252,27 @@ rowsEl.addEventListener('click',ev=>{
  else if(action==='down'&&pos<groups.length-1){[groups[pos+1],groups[pos]]=[groups[pos],groups[pos+1]];}
  render();report('Item list updated.');
 });
-function snapshot(){return JSON.stringify({format:'gem-alternatives-register',version:11,formatting,comments:commentsInput.value,groups:groups.map(({required,qty,legacyQty,options})=>({required,qty,legacyQty,options:options.map(o=>({...o,qty}))}))});}
+function snapshot(){return JSON.stringify({format:'gem-alternatives-register',version:12,formatting,comments:commentsInput.value,groups:groups.map(({required,qty,legacyQty,options})=>({required,qty,legacyQty,options:options.map(o=>({...o,qty}))}))});}
 let lastSaved=snapshot();
 const DRAFT_KEY='gem-purchase-register-v11-local-draft';
 const draftEnabled=document.getElementById('draftEnabled'),draftStatus=document.getElementById('draftStatus'),restoreDraft=document.getElementById('restoreDraft'),clearDraft=document.getElementById('clearDraft');
 let draftTimer,storageOK=true,lastDraft='';
+const HISTORY_KEY='gem-purchase-register-pro-backups',AUTO_KEY='gem-purchase-register-pro-auto';
+function backupVersions(){try{const v=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.data==='string'):[];}catch{return [];}}
+function archiveDraft(raw){if(!raw)return;try{let list=backupVersions();if(list[0]?.data===raw)return;list.unshift({date:new Date().toISOString(),data:raw});list=list.slice(0,10);while(list.length&&JSON.stringify(list).length>1400000)list.pop();while(list.length){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(list));return;}catch{list.pop();}}}catch{}}
+function setAutoPreference(){try{localStorage.setItem(AUTO_KEY,draftEnabled.checked?'on':'off');}catch{}}
 function readDraft(){try{return localStorage.getItem(DRAFT_KEY);}catch(e){storageOK=false;return null;}}
 function draftControls(){const saved=readDraft();restoreDraft.hidden=!saved||draftEnabled.checked;clearDraft.hidden=!saved;if(!storageOK){draftEnabled.disabled=true;draftStatus.textContent='Local drafts unavailable in this browser. Use JSON backup.';}}
 function persistDraft(){
  if(!draftEnabled.checked)return;
  clearTimeout(draftTimer);
- try{const data=snapshot();if(data!==lastDraft){localStorage.setItem(DRAFT_KEY,data);lastDraft=data;}draftStatus.textContent='Draft saved on this device';draftControls();}
+ try{const data=snapshot();if(data!==lastDraft){const old=readDraft();if(old&&old!==data)archiveDraft(old);try{localStorage.setItem(DRAFT_KEY,data);}catch(e){localStorage.removeItem(HISTORY_KEY);localStorage.setItem(DRAFT_KEY,data);}lastDraft=data;}draftStatus.textContent='Automatic backup saved on this device';draftControls();}
  catch(e){draftStatus.textContent='Draft could not be saved. Export JSON to protect your work.';draftEnabled.checked=false;draftControls();}
 }
-function queueDraft(){if(!draftEnabled.checked)return;clearTimeout(draftTimer);draftStatus.textContent='Saving local draft…';draftTimer=setTimeout(persistDraft,250);}
+function queueDraft(){if(!draftEnabled.checked)return;clearTimeout(draftTimer);draftStatus.textContent='Saving local draft…';draftTimer=setTimeout(persistDraft,800);}
 draftEnabled.addEventListener('change',()=>{
  if(draftEnabled.checked){if(readDraft()&&!confirm('Replace the existing local draft with this register? Choose Restore draft instead to recover it.')){draftEnabled.checked=false;return;}lastDraft='';persistDraft();}
- else{clearTimeout(draftTimer);draftStatus.textContent='Local saving paused';draftControls();}
+ else{clearTimeout(draftTimer);draftStatus.textContent='Local saving paused';draftControls();}setAutoPreference();
 });
 restoreDraft.addEventListener('click',()=>{
  const raw=readDraft();if(!raw)return;
@@ -2263,8 +2281,8 @@ restoreDraft.addEventListener('click',()=>{
  catch(e){alert('Cannot restore this draft: '+e.message);}
 });
 clearDraft.addEventListener('click',()=>{
- if(!confirm('Delete the local draft? Current on-screen entries will remain.'))return;
- try{clearTimeout(draftTimer);localStorage.removeItem(DRAFT_KEY);draftEnabled.checked=false;lastDraft='';draftStatus.textContent='Local draft deleted';draftControls();}catch(e){draftStatus.textContent='Unable to delete the local draft.';}
+ if(!confirm('Delete the local draft and all local backup history? Current on-screen entries will remain.'))return;
+ try{clearTimeout(draftTimer);localStorage.removeItem(DRAFT_KEY);localStorage.removeItem(HISTORY_KEY);draftEnabled.checked=false;setAutoPreference();lastDraft='';draftStatus.textContent='Local draft deleted';draftControls();}catch(e){draftStatus.textContent='Unable to delete the local draft.';}
 });
 document.addEventListener('input',queueDraft);document.addEventListener('change',queueDraft);document.addEventListener('click',ev=>{if(ev.target.closest('button'))queueDraft();});
 window.addEventListener('pagehide',persistDraft);
@@ -2278,9 +2296,9 @@ function loadData(data){
    const old=[0,1,2].map(i=>String(g.options?.[i]?.qty??'').trim().slice(0,130));
    const distinct=[...new Set(old.filter(Boolean))];
    const legacyQty=Array.isArray(g.legacyQty)?g.legacyQty.slice(0,3).map(v=>String(v).slice(0,130)):(distinct.length>1?old:[]);
-   return {id:nextId++,required:String(g.required||'').slice(0,600),qty:String(g.qty??(distinct.length===1?distinct[0]:'')).slice(0,130),legacyQty,options:Array.from({length:Array.isArray(g.options)&&g.options.length?Math.min(3,g.options.length):3},(_,i)=>i).map(i=>({name:String(g.options?.[i]?.name||'').slice(0,1500),url:String(g.options?.[i]?.url||'').slice(0,2400),pack:String(g.options?.[i]?.pack??'').slice(0,130),manualQty:String(g.options?.[i]?.manualQty??'').slice(0,24)}))};
+   return {id:nextId++,required:String(g.required||'').slice(0,600),qty:String(g.qty??(distinct.length===1?distinct[0]:'')).slice(0,130),legacyQty,options:Array.from({length:Array.isArray(g.options)&&g.options.length?g.options.length:1},(_,i)=>i).map(i=>({name:String(g.options?.[i]?.name||'').slice(0,1500),url:String(g.options?.[i]?.url||'').slice(0,2400),pack:String(g.options?.[i]?.pack??'').slice(0,130),manualQty:String(g.options?.[i]?.manualQty??'').slice(0,24)}))};
   });
-  deskState.clear();groups=imported;setComments(data.comments);if(data.formatting){formatting=normalizeFormatting(data.formatting);applyFormatting();}render();refreshUndo();
+  deskState.clear();groups=imported;setComments(data.comments);formatting=normalizeFormatting(data.formatting);applyFormatting();collapsed.clear();itemSearch.value='';render();refreshUndo();
 }
 document.getElementById('importFile').addEventListener('change',async(ev)=>{
  const file=ev.target.files?.[0];if(!file)return;
@@ -2339,7 +2357,7 @@ function showCheck(result){
   label.textContent=issue.label;text.textContent=issue.message;go.textContent='Go to field →';go.className='check-go';body.append(label,text);b.append(body,go);
   b.addEventListener('click',()=>{
    checkDialog.close();reviewMode(false);
-   const group=rowsEl.querySelector('.editable-group[data-id="'+issue.id+'"]');
+   revealItem(issue.id);const group=rowsEl.querySelector('.editable-group[data-id="'+issue.id+'"]');
    const field=group?.querySelector('[data-field="'+issue.field+'"]'+(issue.j===null?'':'[data-alt="'+issue.j+'"]'));
    if(field){field.scrollIntoView({block:'center',inline:'nearest'});field.focus({preventScroll:true});field.classList.add('check-focus');field.addEventListener('blur',()=>field.classList.remove('check-focus'),{once:true});}
   });checkList.append(b);
@@ -2362,7 +2380,7 @@ const reuseDialog=document.getElementById('reuseDialog'),reuseFile=document.getE
 let library=[],libraryName='',selectedLibrary=new Set();
 function normalizeReference(g){
  const src=g&&typeof g==='object'?g:{};
- return {required:String(src.required??'').slice(0,600),options:Array.from({length:Array.isArray(src.options)&&src.options.length?Math.min(3,src.options.length):3},(_,i)=>i).map(i=>({name:String(src.options?.[i]?.name??'').slice(0,1500),pack:String(src.options?.[i]?.pack??'').slice(0,130),url:String(src.options?.[i]?.url??'').slice(0,2400),manualQty:''}))};
+ return {required:String(src.required??'').slice(0,600),options:Array.from({length:Array.isArray(src.options)&&src.options.length?src.options.length:1},(_,i)=>i).map(i=>({name:String(src.options?.[i]?.name??'').slice(0,1500),pack:String(src.options?.[i]?.pack??'').slice(0,130),url:String(src.options?.[i]?.url??'').slice(0,2400),manualQty:''}))};
 }
 function visibleReferences(){const query=reuseSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return library.map((item,i)=>({item,i})).filter(({item})=>{const hay=[item.required,...item.options.flatMap(o=>[o.name,o.pack,o.url])].join(' ').toLocaleLowerCase();return query.every(word=>hay.includes(word));});}
 function updateLibraryMeta(){reuseMeta.textContent=libraryName+' · '+visibleReferences().length+' of '+library.length+' shown · '+selectedLibrary.size+' selected';appendReuse.disabled=selectedLibrary.size===0;appendReuse.textContent=selectedLibrary.size?'Add '+selectedLibrary.size+' selected item'+(selectedLibrary.size===1?'':'s'):'Add selected items';}
@@ -2400,21 +2418,43 @@ appendReuse.addEventListener('click',()=>{
  if(replaceBlank)groups=[];groups.push(...chosen);reuseDialog.close();reviewMode(false);render();
  const first=rowsEl.querySelector('.editable-group[data-id="'+chosen[0].id+'"]');first?.scrollIntoView({block:'start'});first?.querySelector('[data-field="qty"]').focus({preventScroll:true});report('Added '+chosen.length+' saved item reference(s). Enter fresh requirements.');
 });
-/* One-step undo for list operations, guarded against overwriting subsequent edits. */
-const undoList=document.getElementById('undoList');let undoState=null,pendingListChange=null;
-function refreshUndo(){if(undoState&&snapshot()!==undoState.after)undoState=null;undoList.disabled=!undoState;}
-document.addEventListener('click',ev=>{
- const b=ev.target.closest('button');if(!b)return;
- const action=b.dataset.action;
- if(['addTop','addBottom','appendReuse','resetButton'].includes(b.id)||['up','down','remove','reuse','option-up','option-down','option-clear','option-delete','auto-qty'].includes(action))pendingListChange={before:snapshot(),button:b};
-},true);
-document.addEventListener('click',ev=>{
- if(pendingListChange){const before=pendingListChange.before;pendingListChange=null;const after=snapshot();if(before!==after)undoState={before,after};}refreshUndo();
-});
-for(const type of ['input','change'])document.addEventListener(type,refreshUndo);
-undoList.addEventListener('click',()=>{
- refreshUndo();if(!undoState)return;const saved=undoState.before;undoState=null;loadData(JSON.parse(saved));reviewMode(false);refreshUndo();queueDraft();report('Last list change undone.');
-});
+/* Pro history: snapshots grouped by consecutive typing in the same field. */
+const undoList=document.getElementById('undoList'),redoList=document.getElementById('redoList');
+let undoStack=[],redoStack=[],currentState=snapshot(),historyLock=false,lastEditTarget=null,lastEditAt=0;
+function updateHistoryButtons(){undoList.disabled=!undoStack.length;redoList.disabled=!redoStack.length;undoList.title='Undo ('+undoStack.length+' available)';redoList.title='Redo ('+redoStack.length+' available)';}
+function trimHistory(stack){while(stack.length>50||stack.reduce((n,x)=>n+x.length,0)>12000000){if(stack.length<=1)break;stack.shift();}}
+function refreshUndo(ev){if(historyLock)return;const now=snapshot();if(now===currentState)return;const typing=ev?.type==='input'&&ev.target===lastEditTarget&&Date.now()-lastEditAt<1200;
+ if(!typing){undoStack.push(currentState);trimHistory(undoStack);}redoStack=[];currentState=now;lastEditTarget=ev?.type==='input'?ev.target:null;lastEditAt=Date.now();updateHistoryButtons();}
+function historyMove(from,to,label){refreshUndo();if(!from.length)return;const state=from.pop();to.push(currentState);trimHistory(to);historyLock=true;try{loadData(JSON.parse(state));currentState=snapshot();reviewMode(false);}finally{historyLock=false;}lastEditTarget=null;updateHistoryButtons();queueDraft();report(label);}
+for(const type of ['input','change','click'])document.addEventListener(type,refreshUndo);
+undoList.addEventListener('click',()=>historyMove(undoStack,redoStack,'Change undone.'));
+redoList.addEventListener('click',()=>historyMove(redoStack,undoStack,'Change redone.'));
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||document.querySelector('dialog[open]'))return;const k=e.key.toLowerCase();if(k==='z'||k==='y'){e.preventDefault();if(k==='y'||e.shiftKey)historyMove(redoStack,undoStack,'Change redone.');else historyMove(undoStack,redoStack,'Change undone.');}});
+
+/* Search and collapse are editing-only views; printing and exports always use the complete register. */
+const itemSearch=document.getElementById('itemSearch'),collapsed=new Set();
+function applyItemView(){
+ const words=itemSearch.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);let shown=0;
+ rowsEl.querySelectorAll('.pro-summary').forEach(el=>el.remove());
+ groups.forEach((g,i)=>{const el=rowsEl.querySelector('.editable-group[data-id="'+g.id+'"]');if(!el)return;
+ const hay=[g.required,g.qty,...g.options.flatMap(o=>[o.name,o.pack,o.url,o.manualQty])].join(' ').toLocaleLowerCase();
+ const visible=words.every(w=>hay.includes(w)),closed=collapsed.has(g.id)&&!words.length;
+ if(visible)shown++;el.classList.toggle('pro-filtered',!visible);el.classList.toggle('pro-collapsed',closed);
+ if(visible&&closed){const summary=document.createElement('tbody');summary.className='pro-summary is-shown';summary.innerHTML='<tr><td colspan="5"><div class="pro-summary-line"><strong>ITEM '+String(i+1).padStart(2,'0')+' · '+esc(g.required||'Untitled item')+'</strong><span>'+esc(g.qty||'No quantity')+' · '+g.options.length+' option(s)</span><button type="button" class="mini">Expand ▾</button></div></td></tr>';summary.querySelector('button').addEventListener('click',()=>{collapsed.delete(g.id);applyItemView();autoSizeAllEntries();});const prev=el.previousElementSibling;(prev?.classList.contains('print-copy')?prev:el).before(summary);}
+ });document.getElementById('searchCount').textContent=shown+' of '+groups.length+' items shown';
+}
+function revealItem(id){itemSearch.value='';collapsed.delete(id);applyItemView();autoSizeAllEntries();}
+itemSearch.addEventListener('input',()=>{applyItemView();autoSizeAllEntries();});
+document.getElementById('clearSearch').addEventListener('click',()=>{itemSearch.value='';applyItemView();autoSizeAllEntries();});
+document.getElementById('collapseAll').addEventListener('click',()=>{itemSearch.value='';groups.forEach(g=>collapsed.add(g.id));applyItemView();});
+document.getElementById('expandAll').addEventListener('click',()=>{collapsed.clear();applyItemView();autoSizeAllEntries();});
+rowsEl.addEventListener('focusout',()=>{if(itemSearch.value.trim())applyItemView();});
+
+const recoveryDialog=document.getElementById('recoveryDialog'),recoveryList=document.getElementById('recoveryList');
+function showRecovery(){persistDraft();recoveryList.replaceChildren();const raw=readDraft();const entries=[...(raw?[{date:'Latest saved draft',data:raw}]:[]),...backupVersions()];
+ if(!entries.length)recoveryList.textContent='No local backups yet.';
+ entries.forEach((entry,i)=>{let parsed;try{parsed=JSON.parse(entry.data);}catch{return;}const row=document.createElement('div');row.className='recovery-row';const label=document.createElement('span');label.textContent=(i===0&&raw?'Latest saved draft':new Date(entry.date).toLocaleString())+' · '+(parsed.groups?.length||0)+' item(s)';const actions=document.createElement('div');const restore=deskButton('Restore',()=>{if(!confirm('Restore this version and replace the current register? You can undo the change.'))return;try{loadData(parsed);recoveryDialog.close();queueDraft();report('Backup version restored.');}catch(e){alert(e.message);}});const save=deskButton('JSON',()=>download('GeM_Recovery_'+i+'.json',entry.data));actions.append(restore,save);row.append(label,actions);recoveryList.append(row);});recoveryDialog.showModal();}
+document.getElementById('recoveryButton').addEventListener('click',showRecovery);document.getElementById('closeRecovery').addEventListener('click',()=>recoveryDialog.close());
 
 /* Optional ordering workspace. Session-only; never changes the saved requirements or print copy. */
 const orderDesk=document.getElementById('orderDesk'),deskList=document.getElementById('deskList'),deskSearch=document.getElementById('deskSearch'),deskPending=document.getElementById('deskPending'),deskProgress=document.getElementById('deskProgress'),deskStatus=document.getElementById('deskStatus');
@@ -2469,8 +2509,30 @@ deskSearch.addEventListener('input',renderDesk);deskPending.addEventListener('ch
 for(const id of ['closeDesk','deskDone'])document.getElementById(id).addEventListener('click',()=>orderDesk.close());
 document.getElementById('deskReset').addEventListener('click',()=>{if(!confirm('Reset all temporary product selections and checked marks? Your purchase list will not change.'))return;deskState.clear();renderDesk();deskStatus.textContent='Ordering checklist reset.';});
 
-// Optional local draft stays in this browser; JSON remains the portable backup.
+/* Offline Excel workbook export (OOXML, no external library). */
+function exportExcel(){
+ const xmlEsc=v=>String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const data=[['Item no.','Required item','Total required quantity','Option no.','Product name','Seller packing','Product URL','GeM order quantity','Quantity mode','Calculation notes']];
+ let item=0;for(const g of groups){if(!groupFilled(g))continue;item++;const filled=g.options.map((o,j)=>({o,j})).filter(({o})=>optionFilled(o));if(!filled.length){data.push([item,g.required,g.qty,'','','','','','','']);continue;}for(const {o,j} of filled){const calc=packCalculation(g,o);data.push([item,g.required,g.qty,j+1,o.name,o.pack,o.url,calc.warning?'':calc.text,calc.manual?'Manual':'Automatic',calc.detail||(calc.warning?calc.text:'')]);}}
+ if(commentsInput.value.trim())data.push([],['Comments',commentsInput.value]);
+ const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+[12,34,22,12,48,20,70,20,18,55].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+data.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>';
+ const files={
+ '[Content_Types].xml':'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+ '_rels/.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':'<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="GeM Register" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+ 'xl/worksheets/sheet1.xml':sheet};
+ const encoder=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;
+ function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+ for(const [name,content] of Object.entries(files)){const n=encoder.encode(name),b=encoder.encode(content),crc=crc32(b);const h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,crc,true);v.setUint32(18,b.length,true);v.setUint32(22,b.length,true);v.setUint16(26,n.length,true);h.set(n,30);parts.push(h,b);const ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(14,33,true);cv.setUint32(16,crc,true);cv.setUint32(20,b.length,true);cv.setUint32(24,b.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);ch.set(n,46);central.push(ch);centralSize+=ch.length;offset+=h.length+b.length;}
+ const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,central.length,true);e.setUint16(10,central.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);const blob=new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='GeM_Purchase_Register_Pro_'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);report('Excel workbook exported.');
+}
+document.getElementById('excelExport').addEventListener('click',exportExcel);
+
+// Recover the latest local backup automatically, unless saving was explicitly paused.
 render();
+try{const pref=localStorage.getItem(AUTO_KEY);const raw=readDraft();if(pref!=='off'&&storageOK){if(raw){historyLock=true;try{loadData(JSON.parse(raw));lastSaved=snapshot();currentState=snapshot();report('Recovered the latest local backup.');}finally{historyLock=false;}}draftEnabled.checked=true;lastDraft='';persistDraft();setAutoPreference();}else draftControls();}catch(e){draftStatus.textContent='Automatic recovery unavailable. Use Restore draft or a JSON backup.';draftControls();}
+updateHistoryButtons();
 })();
 </script>
 <script id="appearanceController">
